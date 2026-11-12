@@ -4,7 +4,7 @@
 
 ## 特性
 
-- **旅行主题视觉**：渐变天空背景 + 漂浮的太阳、虚线航线，以及 5 架不同高度 / 速度 / 方向巡航的飞机（尊重 `prefers-reduced-motion`）。
+- **旅行主题视觉**：渐变天空背景 + 漂浮的太阳、虚线航线，以及 5 架不同高度 / 速度 / 方向巡航的飞机；每架飞机拖着渐隐的蓝色虚线航迹与一小团航迹云，长度和节奏随机身大小错开，反向飞行的那架尾迹自动翻到另一侧，全部随飞行节奏伸缩 / 消散（尊重 `prefers-reduced-motion`）。
 - **三步开始**：选目的地 → 排每日行程 → 边走边记，流程引导。
 - **可编辑行程规划器**：京都 3 天示例开箱即用，可添加 / 编辑 / 删除 / 上移下移每日行程，也支持直接**拖拽排序**与**拖到 Day 标签跨天移动**；可新增与删除「Day」；标签按类型配色（景点 / 餐饮橙、交通蓝、住宿紫、其他灰），空日程有占位提示。
 - **时间排序**：默认开启「自动排序」，新增 / 编辑条目自动按时间归位；也可一键整理全部日期。关闭后可自由拖动，开始拖拽会自动关闭，避免两种排序冲突。
@@ -42,8 +42,8 @@ python3 -m http.server 8000
 ## 修改
 
 - 文案：`index.html` 的 `<body>` 内标题、副标题、三步、行程方案、目的地、功能卡、相册与日记区块文字。
-- 配色：`style.css` 顶部 `:root` 与 `[data-theme="dark"]`（主色蓝 `#2F80ED`、日出橙 `#FF8A4C`）；`--plan-color` 由 `app.js` 按当前方案色板动态写入，默认 `#2F80ED`。
-- 背景装饰：`style.css` 的 `.sky`（太阳 `.sun`、航线 `.route`、飞机 `.plane` 的动画）。
+- 配色：`style.css` 顶部 `:root` 与 `[data-theme="dark"]`（主色蓝 `#2F80ED`、日出橙 `#FF8A4C`）；`--plan-color` 由 `app.js` 按当前方案色板动态写入，默认 `#2F80ED`。`--bg1/2/3` 的渐变**画在 `html` 根画布**上（`background-attachment: fixed`），`body` 不再设背景或 `overflow-x: hidden`，避免 body 成为滚动容器后固定背景按 body 盒模型重采样、在顶部 / 右侧切出与页面不连续的色带；横向溢出由 `html` 的 `overflow-x: clip` 与 `.sky` 的 `overflow: hidden` 兜住。
+- 背景装饰：`style.css` 的 `.sky`（太阳 `.sun`、航线 `.route`、飞机 `.plane` 的动画）；飞行痕迹是 `.plane::before`（渐隐虚线航迹）与 `.plane::after`（航迹云），由 `@keyframes contrail` 驱动，方向 / 长度 / 节奏走 `.plane` 上的 `--trail-*` 变量，`.plane--4` 翻转为反向飞行。
 - 行程时间线：`style.css` 的 `.planner` / `.timeline` 及其子元素；日历格与「＋」按钮在 `.cal__*` / `.cal__add`。
 - 数据持久化：方案库存 `trip.library.v4`（每套方案含行程 / Day / 排序设置 / 出发日期 / 相册 / 日记 / `color` / `tag`），收藏 `trip.dests.v3`；`trip.planner.v3` 为兼容旧版保留（并用于迁移），旧版全局相册 / 日记键 `trip.gallery.v4` / `trip.journal.v4` 在首次加载时自动迁入当前方案后清除。首屏无数据时使用内置示例（京都 3 天 + 空白方案）。旧方案库缺 `color` / `tag` 时回退到海蓝与空标签。
 - 交互逻辑（`app.js`）：方案条（`#planSelect` / `#planNameInput` / `#planTagInput` / `#planColors` / `#planAddBtn` / `#planDelBtn`）、排序与工具按钮（`#sortBtn` / `#autoSortBtn` / `#exportBtn` / `#importBtn` / `#shareBtn` / `#resetBtn`）、`#timeline` / `#dayTabs` 的拖拽事件委托；相册 / 日记表单在 `#galleryForm` / `#journalForm`；日历在 `#calGrid` / `#calStart` / `#calPrev` / `#calNext`（`renderCalendar()`，格子「＋」走 `addOnDate()`）；方案外观在 `PLAN_COLORS` / `applyPlanTheme()` / `renderPlanColors()`；数据规范化在 `normalizePlan()` / `normalizeLib()` / `normalizeGallery()` / `normalizeJournal()`，旧数据迁移在 `migrateMedia()`，分享编解码在 `toB64()` / `fromB64()`。
