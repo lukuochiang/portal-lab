@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>眼镜仔动态表情 · 微信表情包</title>
+  <meta name="description" content="两套共 32 张原创动态微信表情，职场打工人必备。手机长按即可添加到表情。">
+  <meta name="theme-color" content="#FBF8F4" id="theme-color">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23FFC53D'/%3E%3Ccircle cx='23' cy='27' r='4' fill='%233a2b00'/%3E%3Ccircle cx='41' cy='27' r='4' fill='%233a2b00'/%3E%3Cpath d='M20 40c4 6 20 6 24 0' stroke='%233a2b00' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+  <style>
+    :root {
+      --bg: #FBF8F4;
+      --panel: #FFFFFF;
+      --fg: #2A2622;
+      --muted: #8A827A;
+      --line: #ECE6DE;
+      --accent: #F97316;
+      --accent-soft: #FFF1E6;
+      --shadow: 0 6px 20px rgba(60, 40, 10, 0.08);
+      --track: #F0EAE2;
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #1A1916;
+      --panel: #24221D;
+      --fg: #EDE8E0;
+      --muted: #9C948A;
+      --line: #34312B;
+      --accent: #FB923C;
+      --accent-soft: #2E2418;
+      --shadow: 0 6px 22px rgba(0, 0, 0, 0.45);
+      --track: #2E2B25;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #1A1916;
+        --panel: #24221D;
+        --fg: #EDE8E0;
+        --muted: #9C948A;
+        --line: #34312B;
+        --accent: #FB923C;
+        --accent-soft: #2E2418;
+        --shadow: 0 6px 22px rgba(0, 0, 0, 0.45);
+        --track: #2E2B25;
+      }
+    }
+
+    * { box-sizing: border-box; }
+
+    html { -webkit-text-size-adjust: 100%; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      padding: 0 20px 64px;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 18px 4px 14px;
+      background: color-mix(in srgb, var(--bg) 86%, transparent);
+      backdrop-filter: saturate(1.2) blur(8px);
+      -webkit-backdrop-filter: saturate(1.2) blur(8px);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand img {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      flex: none;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .theme-toggle {
+      flex: none;
+      width: 40px;
+      height: 40px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      border: 0;
+      border-radius: 10px;
+      background: none;
+      color: var(--muted);
+      cursor: pointer;
+      transition: color 0.2s ease;
+    }
+    .theme-toggle:hover { color: var(--fg); }
+    .theme-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; color: var(--fg); }
+    .theme-toggle svg { width: 18px; height: 18px; display: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+    .theme-toggle .icon-system { display: block; }
+    :root[data-theme="light"] .icon-system,
+    :root[data-theme="dark"] .icon-system { display: none; }
+    :root[data-theme="light"] .icon-light,
+    :root[data-theme="dark"] .icon-dark { display: block; }
+
+    .wrap { max-width: 960px; margin: 0 auto; }
+
+    .intro {
+      margin: 6px 4px 22px;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+    .intro b { color: var(--accent); font-weight: 600; }
+
+    .set { margin: 0 0 30px; }
+    .set__head {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      margin: 0 4px 14px;
+    }
+    .set__title { font-size: 1rem; font-weight: 700; }
+    .set__count { font-size: 0.76rem; color: var(--muted); }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(94px, 1fr));
+      gap: 12px;
+    }
+
+    .card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 8px 10px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: color-mix(in srgb, var(--accent) 45%, var(--line));
+    }
+    .card:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+    .card img {
+      width: 100%;
+      max-width: 84px;
+      height: 84px;
+      object-fit: contain;
+      border-radius: 10px;
+      background: var(--track);
+    }
+
+    .card__cap {
+      font-size: 0.78rem;
+      color: var(--fg);
+      text-align: center;
+      line-height: 1.2;
+    }
+    .card__hint {
+      font-size: 0.62rem;
+      color: var(--accent);
+      letter-spacing: 0.04em;
+      opacity: 0.85;
+    }
+
+    /* ---- lightbox ---- */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: rgba(20, 16, 8, 0.62);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+    }
+    .lightbox.open { display: flex; }
+
+    .lightbox__inner {
+      position: relative;
+      max-width: 360px;
+      width: 100%;
+      background: var(--panel);
+      border-radius: 22px;
+      padding: 22px 22px 18px;
+      text-align: center;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+    }
+    .lightbox__inner img {
+      width: 240px;
+      height: 240px;
+      max-width: 100%;
+      object-fit: contain;
+      border-radius: 16px;
+      background: var(--track);
+    }
+    .lightbox__cap {
+      margin: 14px 0 6px;
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+    .lightbox__tip {
+      font-size: 0.78rem;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+    .lightbox__tip b { color: var(--accent); font-weight: 600; }
+    .lightbox__close {
+      position: absolute;
+      top: 10px;
+      right: 12px;
+      width: 34px;
+      height: 34px;
+      border: 0;
+      border-radius: 50%;
+      background: var(--track);
+      color: var(--fg);
+      font-size: 20px;
+      line-height: 1;
+      cursor: pointer;
+    }
+    .lightbox__close:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+    footer {
+      max-width: 960px;
+      margin: 28px auto 0;
+      padding: 16px 4px 0;
+      border-top: 1px solid var(--line);
+      font-size: 0.74rem;
+      color: var(--muted);
+      text-align: center;
+      line-height: 1.8;
+    }
+
+    @media (max-width: 480px) {
+      .grid { grid-template-columns: repeat(auto-fill, minmax(82px, 1fr)); gap: 10px; }
+      .card img { max-width: 72px; height: 72px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; }
+    }
+  </style>
+
+  <script>
+    (function () {
+      try {
+        var v = localStorage.getItem('theme');
+        if (v === 'light' || v === 'dark') document.documentElement.setAttribute('data-theme', v);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <div class="topbar">
+    <div class="brand">
+      <img alt="" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23FFC53D'/%3E%3Ccircle cx='23' cy='27' r='4' fill='%233a2b00'/%3E%3Ccircle cx='41' cy='27' r='4' fill='%233a2b00'/%3E%3Cpath d='M20 40c4 6 20 6 24 0' stroke='%233a2b00' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+      <h1>眼镜仔动态表情</h1>
+    </div>
+    <button id="theme-toggle" class="theme-toggle" type="button" hidden aria-label="Theme: follow system">
+      <svg class="icon-system" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="19" height="12.5" rx="2"></rect><path d="M8.5 20.5h7M12 16.5v4"></path></svg>
+      <svg class="icon-light" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"></circle><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"></path></svg>
+      <svg class="icon-dark" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"></path></svg>
+    </button>
+  </div>
+
+  <div class="wrap">
+    <p class="intro">两套共 <b>32</b> 张原创动态表情，职场打工人必备。手机打开本页，<b>长按任意表情</b>即可添加到微信表情（或保存到相册后在微信「添加的单个表情」中导入）。</p>
+    <main id="app"></main>
+  </div>
+
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <div class="lightbox__inner" role="dialog" aria-modal="true" aria-label="表情预览">
+      <button class="lightbox__close" id="lb-close" type="button" aria-label="关闭">&times;</button>
+      <img id="lb-img" alt="">
+      <div class="lightbox__cap" id="lb-cap"></div>
+      <p class="lightbox__tip">长按上方图片 → <b>添加到表情</b><br>电脑端可右键「图片另存为」收藏</p>
+    </div>
+  </div>
+
+  <footer>
+    原创动态表情包 · 仅供个人聊天使用<br>
+    长按表情即可加入微信表情；转载请保留出处
+  </footer>
+
+  <script src="data.js"></script>
+  <script>
+    (function () {
+      var app = document.getElementById('app');
+
+      /* 渲染两套表情网格 */
+      function render() {
+        if (typeof STICKER_SETS === 'undefined' || !STICKER_SETS.length) {
+          app.innerHTML = '<p style="color:var(--muted)">未找到表情数据（data.js）。</p>';
+          return;
+        }
+        var html = '';
+        STICKER_SETS.forEach(function (set, si) {
+          html += '<section class="set">';
+          html += '<div class="set__head"><span class="set__title">' + escapeHtml(set.name) + '</span>';
+          html += '<span class="set__count">' + set.items.length + ' 张</span></div>';
+          html += '<div class="grid">';
+          set.items.forEach(function (it, ii) {
+            var idx = si * 100 + ii;
+            html += '<button class="card" type="button" data-idx="' + idx + '">';
+            html += '<img loading="lazy" src="' + it.src + '" alt="' + escapeHtml(it.cap) + '">';
+            html += '<span class="card__cap">' + escapeHtml(it.cap) + '</span>';
+            html += '<span class="card__hint">长按添加</span>';
+            html += '</button>';
+          });
+          html += '</div></section>';
+        });
+        app.innerHTML = html;
+      }
+
+      /* 大图预览 */
+      var lb = document.getElementById('lightbox');
+      var lbImg = document.getElementById('lb-img');
+      var lbCap = document.getElementById('lb-cap');
+
+      function openLightbox(src, cap) {
+        lbImg.src = src;
+        lbImg.alt = cap;
+        lbCap.textContent = cap;
+        lb.classList.add('open');
+        lb.setAttribute('aria-hidden', 'false');
+      }
+      function closeLightbox() {
+        lb.classList.remove('open');
+        lb.setAttribute('aria-hidden', 'true');
+        lbImg.src = '';
+      }
+
+      app.addEventListener('click', function (e) {
+        var card = e.target.closest ? e.target.closest('.card') : null;
+        if (!card) return;
+        var si = Math.floor(+card.dataset.idx / 100);
+        var ii = +card.dataset.idx % 100;
+        var it = STICKER_SETS[si] && STICKER_SETS[si].items[ii];
+        if (it) openLightbox(it.src, it.cap);
+      });
+
+      lb.addEventListener('click', function (e) {
+        if (e.target === lb || e.target.id === 'lb-close') closeLightbox();
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && lb.classList.contains('open')) closeLightbox();
+      });
+
+      function escapeHtml(s) {
+        return String(s).replace(/[&<>"']/g, function (c) {
+          return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+        });
+      }
+
+      render();
+
+      /* 主题切换（系统 / 浅 / 深） */
+      var STORAGE_KEY = 'theme';
+      var ORDER = ['system', 'light', 'dark'];
+      var LABELS = {
+        system: 'Theme: follow system. Switch to light.',
+        light: 'Theme: light. Switch to dark.',
+        dark: 'Theme: dark. Switch to follow system.'
+      };
+      var COLORS = { light: '#FBF8F4', dark: '#1A1916' };
+      var root = document.documentElement;
+      var btn = document.getElementById('theme-toggle');
+      var meta = document.getElementById('theme-color');
+      var media = window.matchMedia('(prefers-color-scheme: dark)');
+
+      function current() {
+        var v = root.getAttribute('data-theme');
+        return (v === 'light' || v === 'dark') ? v : 'system';
+      }
+      function effective() {
+        return current() === 'system' ? (media.matches ? 'dark' : 'light') : current();
+      }
+      function apply(mode, persist) {
+        if (mode === 'system') root.removeAttribute('data-theme');
+        else root.setAttribute('data-theme', mode);
+        if (persist) { try { localStorage.setItem(STORAGE_KEY, mode); } catch (e) {} }
+        btn.setAttribute('aria-label', LABELS[mode]);
+        btn.setAttribute('title', LABELS[mode]);
+        meta.setAttribute('content', COLORS[effective()]);
+      }
+      btn.addEventListener('click', function () {
+        apply(ORDER[(ORDER.indexOf(current()) + 1) % ORDER.length], true);
+      });
+      apply((function () { try { var v = localStorage.getItem(STORAGE_KEY); return (v === 'light' || v === 'dark') ? v : 'system'; } catch (e) { return 'system'; } })(), false);
+      btn.hidden = false;
+    })();
+  </script>
+</body>
+</html>
