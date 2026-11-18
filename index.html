@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>IDEA. — 创意与想法的收集中心</title>
+  <meta name="description" content="idea.fs.kg：还没开始做、正在构思的项目都在这里。记录灵感的火花，追踪它们从萌芽到待启动。">
+  <meta name="keywords" content="想法,创意,项目构思,idea,灵感收集">
+  <meta name="theme-color" content="#fbfaf7">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="IDEA.">
+  <meta property="og:title" content="IDEA. — 创意与想法的收集中心">
+  <meta property="og:description" content="还没开始做、正在构思的项目都在这里。记录灵感的火花，追踪它们从萌芽到待启动。">
+  <meta name="twitter:card" content="summary">
+  <link rel="canonical" href="https://idea.fs.kg/">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="./favicon.ico" sizes="any">
+  <script>
+    (function () {
+      var k = 'idea.theme', v = 'system';
+      try { v = localStorage.getItem(k) || 'system'; } catch (e) {}
+      var dark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      var mode = v === 'system' ? (dark ? 'dark' : 'light') : v;
+      var r = document.documentElement;
+      r.setAttribute('data-theme', mode);
+      r.setAttribute('data-theme-choice', v);
+      var m = document.querySelector('meta[name="theme-color"]');
+      if (m) m.setAttribute('content', mode === 'dark' ? '#111110' : '#fbfaf7');
+    })();
+  </script>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="./" aria-label="IDEA. 首页"><span class="brand-mark" aria-hidden="true">✳</span>IDEA<span class="brand-dot">.</span></a>
+      <nav class="nav" id="nav" aria-label="主导航">
+        <a href="#ideas">想法库</a>
+        <a href="#flow">流程</a>
+        <a href="#about">关于</a>
+      </nav>
+      <div class="header-actions">
+        <button class="theme-btn" id="themeToggle" type="button" aria-label="切换主题">
+          <svg class="theme-ico theme-ico--system" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
+          <svg class="theme-ico theme-ico--light" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+          <svg class="theme-ico theme-ico--dark" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg>
+          <span class="theme-label" id="themeLabel">系统</span>
+        </button>
+        <button class="menu-btn" id="menuToggle" type="button" aria-label="展开菜单" aria-expanded="false" aria-controls="nav"><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> IDEA ARCHIVE <span class="sep">/</span> 想法仓库</p>
+          <h1>还没做的，<br>先记下来<span class="accent">.</span></h1>
+          <p class="lede">这里存放还没有变成产品的小念头。每个想法都有编号、有阶段、有它为什么值得被记住的理由。有些会长大，有些会一直停在这里——都很好。</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#ideas">翻看想法 <span aria-hidden="true">↓</span></a>
+            <a class="btn btn-ghost" href="#about">这是什么地方？</a>
+          </div>
+          <dl class="stats" id="stats">
+            <div><dt>想法总数</dt><dd id="statTotal">—</dd></div>
+            <div><dt>正在构思</dt><dd id="statActive">—</dd></div>
+            <div><dt>已排队</dt><dd id="statQueued">—</dd></div>
+          </dl>
+        </div>
+        <aside class="hero-panel" aria-label="最近记录的想法">
+          <div class="panel-bar"><span class="dots"><i></i><i></i><i></i></span><span class="panel-url" id="panelHost">idea.fs.kg / archive</span><span class="panel-tag">LIVE</span></div>
+          <div class="panel-head"><span>RECENT ENTRIES</span><span id="panelCount">—</span></div>
+          <ul class="panel-list" id="recentList"></ul>
+          <div class="panel-foot"><span>按记录时间倒序</span><span class="panel-arrow" aria-hidden="true">↗</span></div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="flow" id="flow" aria-labelledby="flow-title">
+      <div class="wrap">
+        <div class="flow-top"><h2 id="flow-title">从火花到待启动</h2><p>四个阶段，不催进度，只标位置。</p></div>
+        <ol class="flow-list" id="flowList"></ol>
+      </div>
+    </section>
+
+    <section class="section" id="ideas" aria-labelledby="ideas-title">
+      <div class="wrap">
+        <div class="section-head">
+          <div><p class="eyebrow">THE ARCHIVE</p><h2 id="ideas-title">全部想法</h2></div>
+          <p class="result" id="resultCount" role="status">—</p>
+        </div>
+
+        <div class="filters">
+          <label class="search">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+            <input id="search" type="search" placeholder="搜索标题、描述或标签…" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
+          </label>
+          <div class="filter-row">
+            <div class="chips" id="stageFilters" role="group" aria-label="按阶段筛选"></div>
+            <div class="chips" id="categoryFilters" role="group" aria-label="按分类筛选"></div>
+          </div>
+          <div class="filter-row filter-row--end">
+            <label class="sort-label">排序
+              <select id="sort">
+                <option value="new">最新记录</option>
+                <option value="old">最早记录</option>
+                <option value="title">按标题</option>
+              </select>
+            </label>
+            <button class="reset-btn" id="reset" type="button">重置筛选</button>
+          </div>
+        </div>
+
+        <div class="cards" id="grid"></div>
+        <div class="empty" id="empty" hidden><strong>这里暂时没有想法</strong><span>换个关键词，或者点「重置筛选」。</span></div>
+      </div>
+    </section>
+
+    <section class="about" id="about" aria-labelledby="about-title">
+      <div class="wrap about-inner">
+        <div>
+          <p class="eyebrow">WHY PUBLIC</p>
+          <h2 id="about-title">想法不需要<br>一开始就成熟<span class="accent">.</span></h2>
+        </div>
+        <div class="about-copy">
+          <p>这是一个公开的草稿纸。写下来，是为了不让它只在脑子里转；标上阶段，是为了知道它走到哪儿了。这里不承诺交付日期，也不把「没做完」当成失败。</p>
+          <ol class="about-list">
+            <li><b>01</b><span>先记下来，再判断好不好。</span></li>
+            <li><b>02</b><span>阶段只描述状态，不评价价值。</span></li>
+            <li><b>03</b><span>长大了的想法会离开这里，去 beta 站接受检验。</span></li>
+          </ol>
+          <p class="about-note">看到一个想聊聊的想法？<a id="mailLink" href="mailto:lukc@v.cd">写信告诉我</a>。</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand"><span class="brand-mark" aria-hidden="true">✳</span><b>IDEA<span class="brand-dot">.</span></b><p>把还没开始的事，先放在这里。</p></div>
+        <div><h3>站点</h3><ul><li><a href="#ideas">想法库</a></li><li><a href="#flow">阶段流程</a></li><li><a href="#about">关于本站</a></li></ul></div>
+        <div><h3>相关</h3><ul><li><a href="https://beta.fs.kg/" target="_blank" rel="noopener noreferrer">beta.fs.kg ↗</a></li><li><a href="https://my-hub.loc.cc/" target="_blank" rel="noopener noreferrer">my-hub ↗</a></li><li><a id="footerMail" href="mailto:lukc@v.cd">写封信 ↗</a></li></ul></div>
+      </div>
+      <div class="footer-meta"><span id="footerHost">idea.fs.kg</span><span>© <span id="year">2026</span> Kuochiang.Lu</span><span>Made slowly, on purpose.</span></div>
+    </div>
+  </footer>
+
+  <dialog class="detail" id="detail" aria-labelledby="detailTitle">
+    <div class="detail-inner">
+      <button class="detail-close" id="detailClose" type="button" aria-label="关闭">×</button>
+      <p class="eyebrow" id="detailId">—</p>
+      <h2 id="detailTitle">—</h2>
+      <p class="detail-en" id="detailEn">—</p>
+      <p class="detail-text" id="detailText">—</p>
+      <div class="detail-tags" id="detailTags"></div>
+      <div class="detail-foot"><span id="detailMeta">—</span><a class="btn btn-primary" id="detailMail" href="#">聊聊这个想法 ↗</a></div>
+    </div>
+  </dialog>
+
+  <script src="./data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
