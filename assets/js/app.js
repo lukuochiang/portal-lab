@@ -30,7 +30,7 @@
     return t ? t.label : key || '';
   }
   function badgeClass(type) { return 'badge badge-' + (type || 'common'); }
-  function detailHref(entry) { return url('interpretations/' + entry.id + '/'); }
+  function detailHref(entry) { return url('interpretations/#' + entry.id); }
 
   /* ---------- 全局注入：品牌、年份、导航高亮 ---------- */
   $$('[data-site-name]').forEach(function (el) { el.textContent = SITE.name || ''; });
@@ -227,7 +227,6 @@
     var typeEl = $('[data-random-type]', stage);
     var linkEl = $('[data-random-link]', stage);
     var copyEl = $('[data-random-copy]', stage);
-    var shareEl = $('[data-random-share]', stage);
     var current = null;
     var pool = ENTRIES.slice();
 
@@ -243,8 +242,10 @@
         enEl.textContent = entry.en || typeLabel(entry.type);
         meaningEl.textContent = entry.meaning;
         catEl.textContent = catLabel(entry.category);
-        typeEl.textContent = typeLabel(entry.type);
-        typeEl.className = badgeClass(entry.type);
+        if (typeEl) {
+          typeEl.textContent = typeLabel(entry.type);
+          typeEl.className = badgeClass(entry.type);
+        }
         linkEl.href = detailHref(entry);
         stage.classList.remove('is-shuffling');
       }, 180);
@@ -262,21 +263,12 @@
     $('[data-random-btn]') && $('[data-random-btn]').addEventListener('click', randomize);
     copyEl && copyEl.addEventListener('click', function () {
       if (!current) return;
-      copyText(current.name + (current.en ? ' (' + current.en + ')' : '') + '：' + current.meaning + '\n' + (SITE.url + '/interpretations/' + current.id + '/'), '已复制词条与链接');
-    });
-    shareEl && shareEl.addEventListener('click', function () {
-      if (!current) return;
-      var shareUrl = SITE.url + '/interpretations/' + current.id + '/';
-      if (navigator.share) {
-        navigator.share({ title: current.name + ' | N × M', text: current.meaning, url: shareUrl }).catch(function () {});
-      } else {
-        copyText(shareUrl, '链接已复制，可粘贴分享');
-      }
+      copyText(current.name + (current.en ? ' (' + current.en + ')' : '') + '：' + current.meaning + '\n' + (SITE.url + '/interpretations/#' + current.id), '已复制词条与链接');
     });
     randomize();
   })();
 
-  /* ---------- 详情页：相关词条 / 复制 / 分享 ---------- */
+  /* ---------- 详情页：相关词条 / 复制 ---------- */
   (function () {
     var box = $('[data-related]');
     var id = box && box.getAttribute('data-entry-id');
@@ -294,15 +286,6 @@
     var copyBtn = $('[data-detail-copy]');
     copyBtn && copyBtn.addEventListener('click', function () {
       copyText(entry.name + (entry.en ? ' (' + entry.en + ')' : '') + '：' + entry.meaning + '\n' + SITE.url + '/interpretations/' + entry.id + '/', '已复制词条与链接');
-    });
-    var shareBtn = $('[data-detail-share]');
-    shareBtn && shareBtn.addEventListener('click', function () {
-      var shareUrl = SITE.url + '/interpretations/' + entry.id + '/';
-      if (navigator.share) {
-        navigator.share({ title: entry.name + ' | N × M', text: entry.meaning, url: shareUrl }).catch(function () {});
-      } else {
-        copyText(shareUrl, '链接已复制，可粘贴分享');
-      }
     });
   })();
 
@@ -349,4 +332,66 @@
     targets.forEach(function (el) { window.__nmObserver.observe(el); });
   }
   observeReveal();
+
+  /* ---------- 解读词条浮动背景 ---------- */
+  (function () {
+    var layer = $('.interpretation-bg');
+    if (!layer || !ENTRIES.length) return;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var mobile = window.matchMedia && window.matchMedia('(max-width: 720px)').matches;
+    var count = mobile ? 7 : 14;
+    var pool = ENTRIES.slice();
+    var frag = document.createDocumentFragment();
+
+    function rand(min, max) { return min + Math.random() * (max - min); }
+
+    for (var i = 0; i < count; i++) {
+      var entry = pool[Math.floor(Math.random() * pool.length)];
+      var el = document.createElement('div');
+      el.className = 'bg-entry';
+      var name = document.createElement('span');
+      name.textContent = entry.name;
+      el.appendChild(name);
+      if (entry.en) {
+        var en = document.createElement('span');
+        en.className = 'bg-en';
+        en.textContent = entry.en;
+        el.appendChild(en);
+      }
+      var size = rand(mobile ? 20 : 26, mobile ? 48 : 74);
+      el.style.left = rand(-5, 88) + '%';
+      el.style.top = rand(2, 92) + '%';
+      el.style.fontSize = size + 'px';
+      el.style.setProperty('--peak', rand(.025, .07).toFixed(3));
+      el.style.setProperty('--drift', rand(-70, 70).toFixed(0) + 'px');
+      el.style.animationName = 'bgFloat';
+      el.style.animationDuration = rand(16, 34).toFixed(1) + 's';
+      el.style.animationTimingFunction = 'ease-in-out';
+      el.style.animationIterationCount = 'infinite';
+      el.style.animationDelay = (-rand(0, 30)).toFixed(1) + 's';
+      frag.appendChild(el);
+    }
+    layer.appendChild(frag);
+
+    // 缓慢轮换词条，让背景保持“随机浮现”的变化
+    setInterval(function () {
+      var nodes = $$('.bg-entry', layer);
+      if (!nodes.length) return;
+      var node = nodes[Math.floor(Math.random() * nodes.length)];
+      var entry = pool[Math.floor(Math.random() * pool.length)];
+      var nameEl = node.firstChild;
+      if (nameEl) nameEl.textContent = entry.name;
+      var enEl = node.querySelector('.bg-en');
+      if (entry.en) {
+        if (!enEl) {
+          enEl = document.createElement('span');
+          enEl.className = 'bg-en';
+          node.appendChild(enEl);
+        }
+        enEl.textContent = entry.en;
+      } else if (enEl) {
+        enEl.remove();
+      }
+    }, 6000);
+  })();
 })();
