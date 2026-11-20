@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>脑洞组合 | N × M</title>
+  <meta name="description" content="N × M 脑洞组合：同一个缩写对应多个中文意思，英文短语与中文网络语言之间的巧妙关联。">
+  <meta name="theme-color" content="#f7f7f5">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="N × M">
+  <meta property="og:title" content="脑洞组合 | N × M">
+  <meta property="og:description" content="N × M 脑洞组合：同一个缩写对应多个中文意思，英文短语与中文网络语言之间的巧妙关联。">
+  <meta property="og:url" content="https://nm.fs.kg/ideas/">
+  <meta property="og:image" content="https://nm.fs.kg/assets/images/og.svg">
+  <link rel="canonical" href="https://nm.fs.kg/ideas/">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../favicon.ico" sizes="any">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script>window.NM_BASE = '../';</script>
+  <script>
+  (function () {
+    try {
+      var c = localStorage.getItem('nm.theme') || 'system';
+      if (['system','light','dark'].indexOf(c) < 0) c = 'system';
+      document.documentElement.setAttribute('data-theme-choice', c);
+      var t = c === 'system' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : c;
+      if (c === 'system') document.documentElement.removeAttribute('data-theme');
+      else document.documentElement.setAttribute('data-theme', t);
+      var m = document.querySelector('meta[name="theme-color"]');
+      if (m) m.setAttribute('content', t === 'dark' ? '#141414' : '#f7f7f5');
+    } catch (e) {}
+  })();
+  </script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../" aria-label="N × M 首页"><img class="brand-logo" src="../assets/images/logo.svg" alt="" width="32" height="32">N<span class="x">×</span>M</a>
+    <nav class="nav" aria-label="主导航"><a href="../" data-icon="home">首页</a><a href="../interpretations/" data-icon="interpretations">NM 解读</a><a href="../ideas/" data-icon="ideas">脑洞组合</a><a href="../lab/" data-icon="lab">灵感实验室</a><a href="../random/" data-icon="random">随机发现</a><a href="../about/" data-icon="about">关于</a></nav>
+    <button class="menu-btn" type="button" data-menu-toggle aria-label="展开菜单" aria-expanded="false" aria-controls="mobile-nav"><span></span><span></span></button>
+  </div>
+  <nav class="mobile-nav" id="mobile-nav" data-mobile-nav aria-label="移动端导航"><a href="../" data-icon="home">首页</a><a href="../interpretations/" data-icon="interpretations">NM 解读</a><a href="../ideas/" data-icon="ideas">脑洞组合</a><a href="../lab/" data-icon="lab">灵感实验室</a><a href="../random/" data-icon="random">随机发现</a><a href="../about/" data-icon="about">关于</a></nav>
+</header>
+<main>
+<section class="section-sm">
+  <div class="container">
+    <p class="eyebrow">Creative Ideas</p>
+    <h1 class="section-title">脑洞组合</h1>
+    <p class="lead" style="margin-top:20px">一个缩写对应多个中文意思，一个英文短语撞上中文网络语言。这里收集那些巧妙又有趣的关联。</p>
+  </div>
+</section>
+<section class="section" style="padding-top:0">
+  <div class="container"><div class="grid grid-2" data-ideas></div></div>
+</section>
+
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-main">
+      <div class="footer-brand">
+        <a class="brand" href="../"><img class="brand-logo" src="../assets/images/logo.svg" alt="" width="32" height="32">N<span class="x">×</span>M</a>
+        <p data-site-tagline>无限组合 · 无限脑洞 · 无限可能</p>
+        <p>N Times M · nm.fs.kg</p>
+      </div>
+      <div class="footer-col">
+        <h4>Navigate</h4>
+        <ul><li><a href="../">首页</a></li><li><a href="../interpretations/">NM 解读</a></li><li><a href="../ideas/">脑洞组合</a></li><li><a href="../lab/">灵感实验室</a></li><li><a href="../random/">随机发现</a></li><li><a href="../about/">关于</a></li></ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contribute</h4>
+        <p>不定义唯一答案。</p>
+        <p><a href="../about/#submit">提交一个脑洞 →</a></p>
+        <p class="text-muted en">lukc@v.cd</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> N × M · Kuochiang.Lu</span>
+      <span>无限组合 · 无限脑洞 · 无限可能</span>
+      <button class="theme-btn" type="button" data-theme-toggle aria-label="切换主题" title="切换主题"><img class="theme-icon theme-icon-system" src="../assets/images/icons/theme-system.svg" alt=""><img class="theme-icon theme-icon-light" src="../assets/images/icons/theme-light.svg" alt=""><img class="theme-icon theme-icon-dark" src="../assets/images/icons/theme-dark.svg" alt=""></button>
+    </div>
+  </div>
+</footer>
+<script src="../assets/js/data.js"></script>
+<script src="../assets/js/app.js"></script>
+</body>
+</html>
