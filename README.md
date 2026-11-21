@@ -30,9 +30,10 @@ N × M 是一个开放式创意内容空间。N 和 M 代表未知变量，乘�
 
 ## 数据与维护
 
-- `assets/js/data.js`：`NM_SITE`（站点 / 邮箱 / 标语）、`NM_CATEGORIES`、`NM_TYPES`、`NM_ENTRIES`、`NM_IDEAS`、`NM_LAB`
-- 新增词条：在 `NM_ENTRIES` 追加一项，字段为 `id`（hash 用，小写连字符）、`name`、`en`（可空）、`category`、`type`、`verified`、`meaning`、`fun`、`tags`、`date`、`featured`；列表、首页精选、随机发现与详情弹层会即时读取，无需生成任何页面
-- 分类 `key`：`homophone` / `internet` / `abbr` / `creative` / `combo`；类型 `key`：`common` / `meme` / `creative` / `combo`，需与 CSS 里的 `.badge-*` 后缀一致
+- `assets/js/data.js`：`NM_SITE`（站点 / 邮箱 / 标语）、`NM_CATEGORIES`、`NM_TYPES`、`NM_ORIGINS`（来源标记）、`NM_ENTRIES`、`NM_DAY`（NM 的一天时间线）、`NM_IDEAS`、`NM_LAB`
+- 新增词条：在 `NM_ENTRIES` 追加一项，字段为 `id`（hash 用，小写连字符）、`name`、`en`（可空）、`category`（主分类）、`categories`（可跨多分类）、`origin`（来源标记）、`type`、`verified`、`meaning`、`fun`、`tags`、`date`、`featured`；列表、首页精选、随机发现与详情弹层会即时读取，无需生成任何页面
+- 分类 `key`：`pinyin` / `homophone` / `english` / `workplace` / `abstract` / `reverse`（反向解读）；类型 `key`：`common` / `meme` / `creative` / `combo`，需与 CSS 里的 `.badge-*` 后缀一致
+- 来源标记 `origin`：`common`（常见用法，广泛使用的解释）/ `rewrite`（网络改写，趣味改写或二次解读）/ `original`（原创脑洞，用户或编辑创作）；卡片主徽章与详情弹层均展示，解读页可按标记筛选，关于页有说明卡
 - 样式：`assets/css/style.css`（中性色 + 紫色强调，Space Grotesk / Inter / Noto Sans SC 系统字体栈，无外部字体）
 - 交互：`assets/js/app.js`（导航高亮、移动菜单、卡片模板、搜索筛选、随机、复制、词条详情弹层、滚动淡入）
 - 投稿邮箱改 `NM_SITE.email` 与 `NM_SITE.submitUrl`

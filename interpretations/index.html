@@ -53,6 +53,13 @@
   <div class="container">
     <div class="toolbar">
       <div class="search"><label class="sr-only" for="nm-search">搜索词条</label><input id="nm-search" type="search" placeholder="搜索名称、释义或标签…" data-search></div>
+      <label class="sr-only" for="nm-origin">按来源标记筛选</label>
+      <select id="nm-origin" class="origin-select" data-origin-filter>
+        <option value="all">全部标记</option>
+        <option value="common">常见用法</option>
+        <option value="rewrite">网络改写</option>
+        <option value="original">原创脑洞</option>
+      </select>
       <div class="filters" data-filters></div>
       <span class="result-count" data-result-count></span>
     </div>

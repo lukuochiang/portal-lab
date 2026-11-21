@@ -4,9 +4,11 @@
   var SITE = window.NM_SITE || {};
   var CATS = window.NM_CATEGORIES || [];
   var TYPES = window.NM_TYPES || [];
+  var ORIGINS = window.NM_ORIGINS || [];
   var ENTRIES = window.NM_ENTRIES || [];
   var IDEAS = window.NM_IDEAS || [];
   var LAB = window.NM_LAB || [];
+  var DAY = window.NM_DAY || [];
 
   function $(s, ctx) { return (ctx || document).querySelector(s); }
   function $$(s, ctx) { return Array.prototype.slice.call((ctx || document).querySelectorAll(s)); }
@@ -30,6 +32,12 @@
     return t ? t.label : key || '';
   }
   function badgeClass(type) { return 'badge badge-' + (type || 'common'); }
+  function originOf(entry) { return entry.origin || 'common'; }
+  function originLabel(key) {
+    var o = ORIGINS.filter(function (x) { return x.key === key; })[0];
+    return o ? o.label : key || '';
+  }
+  function originBadgeClass(key) { return 'badge badge-origin badge-origin-' + (key || 'common'); }
   function detailHref(entry) { return url('interpretations/#' + entry.id); }
 
   /* ---------- 全局注入：品牌、年份、导航高亮 ---------- */
@@ -152,9 +160,10 @@
     return '<a class="card reveal" href="' + detailHref(entry) + '">' +
       '<div class="card-top"><div><h3 class="card-name">' + esc(entry.name) + '</h3>' +
       (entry.en ? '<p class="card-en">' + esc(entry.en) + '</p>' : '') + '</div>' +
-      '<span class="' + badgeClass(entry.type) + '">' + esc(typeLabel(entry.type)) + '</span></div>' +
+      '<span class="' + originBadgeClass(originOf(entry)) + '">' + esc(originLabel(originOf(entry))) + '</span></div>' +
       '<p class="card-meaning">' + esc(entry.meaning) + '</p>' +
-      '<div class="card-foot">' + (entry.tags || []).slice(0, 3).map(function (t) {
+      '<div class="card-foot"><span class="type-label">' + esc(typeLabel(entry.type)) + '</span>' +
+      (entry.tags || []).slice(0, 3).map(function (t) {
         return '<span class="tag">' + esc(t) + '</span>';
       }).join('') + (num ? '<span class="card-index" style="margin-left:auto">' + num + '</span>' : '') + '</div></a>';
   }
@@ -173,8 +182,10 @@
     if (!grid) return;
     var search = $('[data-search]');
     var chipBox = $('[data-filters]');
+    var originFilter = $('[data-origin-filter]');
     var countEl = $('[data-result-count]');
     var activeCat = 'all';
+    var activeOrigin = 'all';
     var keyword = '';
 
     if (chipBox) {
@@ -191,6 +202,13 @@
       });
     }
 
+    if (originFilter) {
+      originFilter.addEventListener('change', function () {
+        activeOrigin = originFilter.value;
+        render();
+      });
+    }
+
     if (search) {
       search.addEventListener('input', function () {
         keyword = search.value.trim().toLowerCase();
@@ -199,10 +217,12 @@
     }
 
     function match(e) {
-      if (activeCat !== 'all' && e.category !== activeCat) return false;
+      var cats = e.categories || [e.category];
+      if (activeCat !== 'all' && cats.indexOf(activeCat) < 0) return false;
+      if (activeOrigin !== 'all' && originOf(e) !== activeOrigin) return false;
       if (!keyword) return true;
-      var hay = [e.name, e.en, e.meaning, e.fun, catLabel(e.category), typeLabel(e.type)]
-        .concat(e.tags || []).join(' ').toLowerCase();
+      var hay = [e.name, e.en, e.meaning, e.fun, catLabel(e.category), typeLabel(e.type), originLabel(originOf(e))]
+        .concat(cats.map(catLabel), e.tags || []).join(' ').toLowerCase();
       return hay.indexOf(keyword) > -1;
     }
     function render() {
@@ -282,18 +302,22 @@
         return e.id !== entry.id && (e.category === entry.category || (e.tags || []).some(function (t) { return (entry.tags || []).indexOf(t) > -1; }));
       }).slice(0, 5);
       var tags = (entry.tags || []).map(function (t) { return '<span class="tag">' + esc(t) + '</span>'; }).join('');
+      var origin = originOf(entry);
+      var originMeta = ORIGINS.filter(function (o) { return o.key === origin; })[0];
       var html =
         '<div class="detail-head"><div>' +
           '<p class="eyebrow">' + esc(catLabel(entry.category)) + ' · N × M Interpretation</p>' +
           '<h2 class="detail-name">' + esc(entry.name) + '</h2>' +
           (entry.en ? '<p class="detail-en en">' + esc(entry.en) + '</p>' : '') +
-          '<div class="detail-meta"><span class="' + badgeClass(entry.type) + '">' + esc(typeLabel(entry.type)) + '</span>' +
+          '<div class="detail-meta"><span class="' + originBadgeClass(origin) + '">' + esc(originLabel(origin)) + '</span>' +
+            '<span class="tag">' + esc(typeLabel(entry.type)) + '</span>' +
             '<span class="tag">' + esc(catLabel(entry.category)) + '</span>' +
             (entry.date ? '<span class="tag">收录于 ' + esc(entry.date) + '</span>' : '') +
           '</div>' +
         '</div></div>' +
         '<div class="detail-body"><div class="detail-modal-grid">' +
           '<div>' +
+            (originMeta ? '<div class="origin-note"><span class="' + originBadgeClass(origin) + '">' + esc(originMeta.label) + '</span><span>' + esc(originMeta.desc) + '</span></div>' : '') +
             '<div class="detail-section"><h2>Meaning · 中文解释</h2><p>' + esc(entry.meaning) + '</p></div>' +
             '<div class="detail-section"><h2>Fun Note · 趣味说明</h2><div class="detail-note">' + esc(entry.fun || '') + '</div>' +
               (entry.verified === false ? '<div class="disclaimer">注：本条为创意解释，英文表述并非公认的标准缩写或通用说法。</div>' : '') +
@@ -368,6 +392,22 @@
           '<h3>' + esc(item.title) + '</h3><p>' + esc(item.text) + '</p></article>';
       }).join('');
     }
+  })();
+
+  /* ---------- NM 的一天：时间线 ---------- */
+  (function () {
+    var box = $('[data-day-timeline]');
+    if (!box || !DAY.length) return;
+    box.innerHTML = DAY.map(function (item) {
+      var entry = ENTRIES.filter(function (e) { return e.name === item.name; })[0];
+      var link = entry && entry.id
+        ? '<a href="' + url('interpretations/#' + entry.id) + '" class="day-name">' + esc(item.name) + '</a>'
+        : '<span class="day-name">' + esc(item.name) + '</span>';
+      return '<div class="day-item">' +
+        '<span class="day-time day-time-' + esc(item.tone) + '">' + esc(item.time) + '</span>' +
+        '<div class="day-content">' + link + '<p>' + esc(item.text) + '</p></div>' +
+        '</div>';
+    }).join('');
   })();
 
   /* ---------- 滚动淡入 ---------- */
