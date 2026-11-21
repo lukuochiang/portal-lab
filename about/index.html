@@ -77,15 +77,23 @@
 </section>
 <section class="section section-border" id="submit">
   <div class="container">
-    <div class="cta-band reveal">
-      <div>
-        <p class="eyebrow">Submit an Idea</p>
-        <h2>提交你的脑洞</h2>
-        <p>想到了新的 NM 解释？发邮件告诉我。建议包含：词语或缩写、英文解释（可选）、中文解释、创意说明、投稿者昵称（可选）。</p>
-        <p class="text-muted" style="font-size:13px">投稿内容不会自动公开，经过人工整理后再展示。</p>
+    <div class="section-head reveal"><div><p class="eyebrow">Submit an Idea</p><h2 class="section-title">提交你的脑洞</h2></div></div>
+    <p class="lead" style="max-width:70ch; margin-bottom:32px">想到了新的缩写或趣味解释？填写下面的表单，一键生成邮件发给我。投稿不会自动公开，经过人工整理后再展示。</p>
+    <form class="submit-form reveal" data-submit-form>
+      <div class="form-row">
+        <label>缩写 / 词语 <span class="req">*</span><input type="text" name="abbr" required placeholder="例如：NM、NMSL、你的新点子"></label>
+        <label>中文意思 <span class="req">*</span><input type="text" name="meaning" required placeholder="例如：那没事了"></label>
       </div>
-      <div class="btn-wrap"><a class="btn btn-accent" data-submit-url href="#">邮件投稿 →</a></div>
-    </div>
+      <div class="form-row">
+        <label>英文解释（可选）<input type="text" name="en" placeholder="例如：Never Mind"></label>
+        <label>你的昵称（可选）<input type="text" name="nick" placeholder="怎么称呼你"></label>
+      </div>
+      <label>趣味说明 <span class="req">*</span><textarea name="fun" required rows="4" placeholder="这个解释有趣在哪里？为什么值得收录？"></textarea></label>
+      <div class="form-actions">
+        <button class="btn btn-accent" type="submit">生成投稿邮件 →</button>
+        <span class="text-muted" style="font-size:12px">提交后会在你的邮件客户端打开一封写好的邮件，确认发送即可。</span>
+      </div>
+    </form>
   </div>
 </section>
 

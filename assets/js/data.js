@@ -223,35 +223,47 @@ window.NM_ENTRIES = [
     tags: ['月相', '自然', '酝酿'], date: '2026-11-22', featured: false
   },
   {
-    id: 'nmsl-na-mei-shi', name: '那没事了', en: 'NMSL', category: 'reverse', categories: ['reverse'], type: 'meme', verified: false, origin: 'rewrite',
+    id: 'nmsl-na-mei-shi', name: '那没事了', en: 'NMSL', category: 'reverse', categories: ['reverse'], type: 'meme', verified: false, origin: 'rewrite', family: 'NMSL',
     meaning: '把 NMSL 反向解读成「那没事了」，用一句轻描淡写把尖锐变成释怀。',
     fun: '反向解读的精髓：不按原意走，而是把它读成完全无害甚至温柔的样子。气氛忽然就松了下来。',
     tags: ['反向解读', 'NMSL', '改写'], date: '2026-12-03', featured: true
   },
   {
-    id: 'nmsl-ni-mei-shi', name: '你没事了', en: 'NMSL', category: 'reverse', categories: ['reverse'], type: 'creative', verified: false, origin: 'rewrite',
+    id: 'nmsl-ni-mei-shi', name: '你没事了', en: 'NMSL', category: 'reverse', categories: ['reverse'], type: 'creative', verified: false, origin: 'rewrite', family: 'NMSL',
     meaning: '把 NMSL 谐音改写成「你没事了」，从攻击变成关心。',
     fun: '同样的字母，换一种读法就成了另一句话。网络语言的幽默，常常就藏在这种声音的错位里。',
     tags: ['谐音改写', 'NMSL', '改写'], date: '2026-12-04', featured: false
   },
   {
-    id: 'nmsl-ni-men-shang-liang', name: '你们商量', en: 'NMSL', category: 'reverse', categories: ['reverse'], type: 'creative', verified: false, origin: 'rewrite',
+    id: 'nmsl-ni-men-shang-liang', name: '你们商量', en: 'NMSL', category: 'reverse', categories: ['reverse'], type: 'creative', verified: false, origin: 'rewrite', family: 'NMSL',
     meaning: '把 NMSL 创意改写成「你们商量」，把对抗变成协商。',
     fun: '一个天马行空的重新断句：既然说不清，那就坐下来慢慢聊。字母被想象力重新安排了。',
     tags: ['创意改写', 'NMSL', '改写'], date: '2026-12-05', featured: false
   },
   {
-    id: 'nmsl-neng-mai-sha', name: '能买啥了', en: 'NMSL', category: 'reverse', categories: ['reverse'], type: 'combo', verified: false, origin: 'rewrite',
+    id: 'nmsl-neng-mai-sha', name: '能买啥了', en: 'NMSL', category: 'reverse', categories: ['reverse'], type: 'combo', verified: false, origin: 'rewrite', family: 'NMSL',
     meaning: '把 NMSL 趣味改写成「能买啥了」，变成月底钱包的自嘲。',
     fun: '从情绪表达一路拐到消费现实，NMSL 在这里成了「余额不足」的另一种说法。',
     tags: ['趣味改写', 'NMSL', '改写'], date: '2026-12-06', featured: false
   },
   {
-    id: 'nmsl-nian-mo-suan-le', name: '年末算了', en: 'NMSL', category: 'reverse', categories: ['reverse'], type: 'combo', verified: false, origin: 'rewrite',
+    id: 'nmsl-nian-mo-suan-le', name: '年末算了', en: 'NMSL', category: 'reverse', categories: ['reverse'], type: 'combo', verified: false, origin: 'rewrite', family: 'NMSL',
     meaning: '把 NMSL 趣味改写成「年末算了」，年底一到，什么都可以先放放。',
     fun: '和 Never Mind 有异曲同工之妙：一句「算了」，给一年的疲惫按下暂停键。',
     tags: ['趣味改写', 'NMSL', '改写'], date: '2026-12-07', featured: false
   }
+];
+
+/* 相似梗：常见的网络缩写，用于「相似梗推荐」，不进入主词条列表 */
+window.NM_RELATED_MEMES = [
+  { abbr: 'NSDD', name: '你说得对', meaning: '表示赞同、认同对方的说法。', note: '同样是 N 开头四字母缩写，和 NMSL 长得像，语气却温和得多。' },
+  { abbr: 'YYDS', name: '永远的神', meaning: '用来夸赞某人或某事物无可替代。', note: '四个字母的极致赞美，缩写圈里的常青树。' },
+  { abbr: 'AWSL', name: '啊我死了', meaning: '形容被可爱或美好事物击中。', note: '情绪拉满的四字母缩写，和 NM 一样靠首字母组合出情绪。' },
+  { abbr: 'XSWL', name: '笑死我了', meaning: '表示非常好笑。', note: '聊天里高频出现，缩写里的「笑点担当」。' },
+  { abbr: 'DBQ', name: '对不起', meaning: '道歉的缩写写法。', note: '三字母的轻量道歉，语气比正式道歉更随意。' },
+  { abbr: 'ZQSG', name: '真情实感', meaning: '形容投入了真实情感。', note: '追星和评论区常见，强调「这次是真的」。' },
+  { abbr: 'SSFD', name: '瑟瑟发抖', meaning: '形容害怕或紧张的样子。', note: '画面感极强的缩写，一眼就能脑补出表情包。' },
+  { abbr: 'JRs', name: '家人们', meaning: '网络称呼，拉近与听众的距离。', note: '直播间和评论区高频出现，缩写里最有亲切感的一个。' }
 ];
 
 /* NM 的一天：时间线形式呈现不同时段的 NM 状态 */

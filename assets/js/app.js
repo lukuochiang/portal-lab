@@ -9,6 +9,7 @@
   var IDEAS = window.NM_IDEAS || [];
   var LAB = window.NM_LAB || [];
   var DAY = window.NM_DAY || [];
+  var RELATED_MEMES = window.NM_RELATED_MEMES || [];
 
   function $(s, ctx) { return (ctx || document).querySelector(s); }
   function $$(s, ctx) { return Array.prototype.slice.call((ctx || document).querySelectorAll(s)); }
@@ -55,6 +56,30 @@
     $$('.nav a, .mobile-nav a').forEach(function (a) {
       var href = norm(a.getAttribute('href'));
       if (href === path || (href !== '/' && path.indexOf(href) === 0)) a.classList.add('is-active');
+    });
+  })();
+
+  /* ---------- 投稿表单：生成 mailto ---------- */
+  (function () {
+    var form = $('[data-submit-form]');
+    if (!form) return;
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var f = form.elements;
+      var abbr = (f.abbr.value || '').trim();
+      var meaning = (f.meaning.value || '').trim();
+      var fun = (f.fun.value || '').trim();
+      if (!abbr || !meaning || !fun) { toast('请填写必填项'); return; }
+      var subject = 'N × M 脑洞投稿：' + abbr;
+      var body = '【缩写 / 词语】' + abbr + '\n' +
+        '【中文意思】' + meaning + '\n' +
+        (f.en && f.en.value.trim() ? '【英文解释】' + f.en.value.trim() + '\n' : '') +
+        '【趣味说明】' + fun + '\n' +
+        (f.nick && f.nick.value.trim() ? '【投稿者】' + f.nick.value.trim() + '\n' : '') +
+        '\n（投稿不会自动公开，经人工整理后再展示。）';
+      var mail = (SITE.email || 'lukc@v.cd') + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+      window.location.href = 'mailto:' + mail;
+      toast('邮件已生成，请在邮件客户端确认发送');
     });
   })();
 
@@ -154,13 +179,90 @@
     document.body.removeChild(ta);
   }
 
+  /* ---------- 收藏（localStorage） ---------- */
+  var FAV_KEY = 'nm.favs';
+  function favs() {
+    try { var a = JSON.parse(localStorage.getItem(FAV_KEY) || '[]'); return Array.isArray(a) ? a : []; }
+    catch (e) { return []; }
+  }
+  function isFav(id) { return favs().indexOf(id) > -1; }
+  function toggleFav(id) {
+    var list = favs();
+    var i = list.indexOf(id);
+    if (i > -1) { list.splice(i, 1); toast('已取消收藏'); }
+    else { list.push(id); toast('已收藏'); }
+    try { localStorage.setItem(FAV_KEY, JSON.stringify(list)); } catch (e) {}
+    syncFavButtons();
+    document.dispatchEvent(new CustomEvent('nm:favchange'));
+    return i < 0;
+  }
+  function syncFavButtons() {
+    $$('[data-fav-btn]').forEach(function (b) {
+      var on = isFav(b.getAttribute('data-fav-btn'));
+      b.classList.toggle('is-fav', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      b.setAttribute('title', on ? '取消收藏' : '收藏');
+    });
+  }
+  function favButton(entry) {
+    var on = isFav(entry.id);
+    return '<button class="fav-btn' + (on ? ' is-fav' : '') + '" type="button" data-fav-btn="' + esc(entry.id) + '" aria-pressed="' + (on ? 'true' : 'false') + '" title="' + (on ? '取消收藏' : '收藏') + '" aria-label="' + (on ? '取消收藏' : '收藏') + '">♥</button>';
+  }
+
+  document.addEventListener('click', function (e) {
+    var btn = e.target && e.target.closest ? e.target.closest('[data-fav-btn]') : null;
+    if (!btn) return;
+    e.preventDefault();
+    e.stopPropagation();
+    toggleFav(btn.getAttribute('data-fav-btn'));
+  });
+
+  /* ---------- 自定义下拉框（主题化 select） ---------- */
+  (function () {
+    $$('.nm-select').forEach(function (root) {
+      var btn = $('.nm-select-btn', root);
+      var label = $('[data-select-label]', root);
+      var hidden = $('select', root);
+      var opts = $$('.nm-select-opt', root);
+      if (!btn || !hidden) return;
+      btn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        var willOpen = !root.classList.contains('is-open');
+        $$('.nm-select.is-open').forEach(function (r) { r.classList.remove('is-open'); $('.nm-select-btn', r).setAttribute('aria-expanded', 'false'); });
+        if (willOpen) { root.classList.add('is-open'); btn.setAttribute('aria-expanded', 'true'); }
+      });
+      opts.forEach(function (opt) {
+        opt.addEventListener('click', function (e) {
+          e.stopPropagation();
+          var val = opt.getAttribute('data-value');
+          hidden.value = val;
+          if (label) label.textContent = opt.textContent;
+          opts.forEach(function (o) {
+            var on = o === opt;
+            o.classList.toggle('is-selected', on);
+            o.setAttribute('aria-selected', on ? 'true' : 'false');
+          });
+          root.classList.remove('is-open');
+          btn.setAttribute('aria-expanded', 'false');
+          hidden.dispatchEvent(new Event('change', { bubbles: true }));
+        });
+      });
+    });
+    document.addEventListener('click', function () {
+      $$('.nm-select.is-open').forEach(function (r) { r.classList.remove('is-open'); $('.nm-select-btn', r).setAttribute('aria-expanded', 'false'); });
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') $$('.nm-select.is-open').forEach(function (r) { r.classList.remove('is-open'); $('.nm-select-btn', r).setAttribute('aria-expanded', 'false'); });
+    });
+  })();
+
   /* ---------- 词条卡片模板 ---------- */
   function cardHTML(entry, index) {
     var num = index != null ? String(index + 1).padStart(2, '0') : '';
     return '<a class="card reveal" href="' + detailHref(entry) + '">' +
       '<div class="card-top"><div><h3 class="card-name">' + esc(entry.name) + '</h3>' +
       (entry.en ? '<p class="card-en">' + esc(entry.en) + '</p>' : '') + '</div>' +
-      '<span class="' + originBadgeClass(originOf(entry)) + '">' + esc(originLabel(originOf(entry))) + '</span></div>' +
+      '<div class="card-top-right"><span class="' + originBadgeClass(originOf(entry)) + '">' + esc(originLabel(originOf(entry))) + '</span>' + favButton(entry) + '</div></div>' +
       '<p class="card-meaning">' + esc(entry.meaning) + '</p>' +
       '<div class="card-foot"><span class="type-label">' + esc(typeLabel(entry.type)) + '</span>' +
       (entry.tags || []).slice(0, 3).map(function (t) {
@@ -176,6 +278,29 @@
     box.innerHTML = list.map(cardHTML).join('');
   })();
 
+  /* ---------- 今日一梗：按日期确定性推荐 ---------- */
+  (function () {
+    var stage = $('[data-today-stage]');
+    if (!stage || !ENTRIES.length) return;
+    var now = new Date();
+    var key = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0');
+    var hash = 0;
+    for (var i = 0; i < key.length; i++) { hash = (hash * 31 + key.charCodeAt(i)) >>> 0; }
+    var entry = ENTRIES[hash % ENTRIES.length];
+    var dateEl = $('[data-today-date]');
+    var originEl = $('[data-today-origin]');
+    var nameEl = $('[data-today-name]');
+    var enEl = $('[data-today-en]');
+    var meaningEl = $('[data-today-meaning]');
+    var linkEl = $('[data-today-link]');
+    if (dateEl) dateEl.textContent = key;
+    if (originEl) originEl.textContent = originLabel(originOf(entry)) + ' · Today';
+    if (nameEl) nameEl.textContent = entry.name;
+    if (enEl) enEl.textContent = entry.en || typeLabel(entry.type);
+    if (meaningEl) meaningEl.textContent = entry.meaning;
+    if (linkEl) linkEl.href = detailHref(entry);
+  })();
+
   /* ---------- 解读页：搜索 + 筛选 ---------- */
   (function () {
     var grid = $('[data-entry-grid]');
@@ -183,9 +308,11 @@
     var search = $('[data-search]');
     var chipBox = $('[data-filters]');
     var originFilter = $('[data-origin-filter]');
+    var favFilter = $('[data-fav-filter]');
     var countEl = $('[data-result-count]');
     var activeCat = 'all';
     var activeOrigin = 'all';
+    var favOnly = false;
     var keyword = '';
 
     if (chipBox) {
@@ -208,6 +335,13 @@
         render();
       });
     }
+    if (favFilter) {
+      favFilter.addEventListener('change', function () {
+        favOnly = favFilter.value === 'fav';
+        render();
+      });
+    }
+    document.addEventListener('nm:favchange', function () { if (favOnly) render(); });
 
     if (search) {
       search.addEventListener('input', function () {
@@ -220,6 +354,7 @@
       var cats = e.categories || [e.category];
       if (activeCat !== 'all' && cats.indexOf(activeCat) < 0) return false;
       if (activeOrigin !== 'all' && originOf(e) !== activeOrigin) return false;
+      if (favOnly && !isFav(e.id)) return false;
       if (!keyword) return true;
       var hay = [e.name, e.en, e.meaning, e.fun, catLabel(e.category), typeLabel(e.type), originLabel(originOf(e))]
         .concat(cats.map(catLabel), e.tags || []).join(' ').toLowerCase();
@@ -229,8 +364,9 @@
       var list = ENTRIES.filter(match);
       grid.innerHTML = list.length
         ? list.map(cardHTML).join('')
-        : '<div class="empty">没有找到匹配的词条。换个关键词或分类试试。</div>';
+        : '<div class="empty">' + (favOnly ? '还没有收藏任何词条。点击卡片右上角的 ♥ 收藏喜欢的词条。' : '没有找到匹配的词条。换个关键词或分类试试。') + '</div>';
       if (countEl) countEl.textContent = list.length + ' 个词条';
+      syncFavButtons();
       observeReveal(grid);
     }
     render();
@@ -301,6 +437,9 @@
       var related = ENTRIES.filter(function (e) {
         return e.id !== entry.id && (e.category === entry.category || (e.tags || []).some(function (t) { return (entry.tags || []).indexOf(t) > -1; }));
       }).slice(0, 5);
+      var family = entry.family ? ENTRIES.filter(function (e) { return e.family === entry.family; }) : [];
+      var memePool = RELATED_MEMES.filter(function (m) { return m.abbr.toUpperCase() !== (entry.en || '').toUpperCase(); });
+      var memes = memePool.slice(0, 4);
       var tags = (entry.tags || []).map(function (t) { return '<span class="tag">' + esc(t) + '</span>'; }).join('');
       var origin = originOf(entry);
       var originMeta = ORIGINS.filter(function (o) { return o.key === origin; })[0];
@@ -318,6 +457,14 @@
         '<div class="detail-body"><div class="detail-modal-grid">' +
           '<div>' +
             (originMeta ? '<div class="origin-note"><span class="' + originBadgeClass(origin) + '">' + esc(originMeta.label) + '</span><span>' + esc(originMeta.desc) + '</span></div>' : '') +
+            '<div class="meme-card"><span class="meme-card-abbr">' + esc(entry.en || entry.name) + '</span>' +
+              '<div class="meme-card-body"><span class="meme-card-zh">' + esc(entry.name) + '</span>' +
+              '<p>' + esc(entry.fun || entry.meaning) + '</p></div></div>' +
+            (family.length > 1 ? '<div class="detail-section"><h2>Multiple Takes · 同一缩写的不同解释</h2>' +
+              '<div class="family-list">' + family.map(function (f) {
+                return '<a class="family-item' + (f.id === entry.id ? ' is-current' : '') + '" href="#' + esc(f.id) + '">' +
+                  '<span class="family-name">' + esc(f.name) + '</span><span class="family-meaning">' + esc(f.meaning) + '</span></a>';
+              }).join('') + '</div></div>' : '') +
             '<div class="detail-section"><h2>Meaning · 中文解释</h2><p>' + esc(entry.meaning) + '</p></div>' +
             '<div class="detail-section"><h2>Fun Note · 趣味说明</h2><div class="detail-note">' + esc(entry.fun || '') + '</div>' +
               (entry.verified === false ? '<div class="disclaimer">注：本条为创意解释，英文表述并非公认的标准缩写或通用说法。</div>' : '') +
@@ -327,7 +474,13 @@
           '</div>' +
           '<aside class="detail-aside"><h2>Related · 相关词条</h2><div class="related-list">' +
             (related.map(function (e) { return '<a class="related-item" href="#' + esc(e.id) + '"><span>' + esc(e.name) + '</span><span class="text-muted">' + esc(catLabel(e.category)) + ' →</span></a>'; }).join('') || '<p class="text-muted">暂无相关词条。</p>') +
-          '</div></aside>' +
+          '</div>' +
+          (memes.length ? '<h2 class="similar-title">Similar Memes · 相似梗</h2><div class="similar-list">' +
+            memes.map(function (m) {
+              return '<div class="similar-item"><span class="similar-abbr">' + esc(m.abbr) + '</span>' +
+                '<span class="similar-name">' + esc(m.name) + '</span><span class="similar-note">' + esc(m.note) + '</span></div>';
+            }).join('') + '</div>' : '') +
+          '</aside>' +
         '</div></div>';
       body.innerHTML = html;
       var copyBtn = $('[data-modal-copy]', body);

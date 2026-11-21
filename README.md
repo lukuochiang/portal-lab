@@ -19,19 +19,23 @@ N × M 是一个开放式创意内容空间。N 和 M 代表未知变量，乘�
 
 ## 功能
 
-- 词条列表：关键词搜索（名称 / 英文 / 释义 / 标签 / 分类）、按分类筛选、结果计数、空状态
+- 词条列表：关键词搜索（名称 / 英文 / 释义 / 标签 / 分类 / 来源标记）、按分类与来源标记筛选、我的收藏筛选、结果计数、空状态
+- 今日一梗：首页按日期确定性推荐（`YYYY-MM-DD` 字符串 hash），同一天所有访客看到同一个词条，次日自动更换
 - 随机发现：从现有词条随机抽取，支持连续切换、查看释义、复制词条与链接
-- 词条详情：解读列表页内点击卡片或访问 `interpretations/#<id>` 以弹层展开，展示中文解释、趣味说明、标签、相关词条与复制；支持浏览器前进/后退、Esc 关闭
+- 词条详情：解读列表页内点击卡片或访问 `interpretations/#<id>` 以弹层展开，展示梗图解读卡（缩写大字 + 中文 + 趣味金句）、中文解释、趣味说明、标签、相关词条与复制；支持浏览器前进/后退、Esc 关闭
+- 多重释义：`family` 相同的词条（如 NMSL 五条改写）在弹层内聚合为「同一缩写的不同解释」，可点击切换
+- 相似梗推荐：弹层侧栏展示 `NM_RELATED_MEMES` 中的常见网络缩写（NSDD / YYDS / AWSL 等）
+- 梗收藏：卡片右上角 ♥ 收藏，存 `localStorage` 键 `nm.favs`，解读页可切「我的收藏」只看已收藏词条
 - 真实性标注：`verified: false` 的词条在详情弹层内明确提示为创意解释，非标准缩写
-- 提交脑洞：邮件投稿入口（`NM_SITE.submitUrl`），提示不自动公开
+- 提交脑洞：关于页表单收集缩写 / 中文意思 / 英文 / 昵称 / 趣味说明，一键生成邮件（mailto）投稿，无需后端，提示不自动公开
 - 三态主题（跟随系统 / 日间 / 夜间）：页脚右下角**单个按钮循环切换**（system → light → dark → system），按钮图标随当前选择变化；`localStorage` 键 `nm.theme`，`data-theme-choice` 存选择、`data-theme` 存实际生效；跟随系统走 `prefers-color-scheme`，首屏防闪脚本内联在 `<head>`，切换同步 `theme-color`
 - 移动端菜单、滚动淡入、尊重 `prefers-reduced-motion`
 - 每页独立 title / description / Open Graph / canonical；`sitemap.xml` + `robots.txt`
 
 ## 数据与维护
 
-- `assets/js/data.js`：`NM_SITE`（站点 / 邮箱 / 标语）、`NM_CATEGORIES`、`NM_TYPES`、`NM_ORIGINS`（来源标记）、`NM_ENTRIES`、`NM_DAY`（NM 的一天时间线）、`NM_IDEAS`、`NM_LAB`
-- 新增词条：在 `NM_ENTRIES` 追加一项，字段为 `id`（hash 用，小写连字符）、`name`、`en`（可空）、`category`（主分类）、`categories`（可跨多分类）、`origin`（来源标记）、`type`、`verified`、`meaning`、`fun`、`tags`、`date`、`featured`；列表、首页精选、随机发现与详情弹层会即时读取，无需生成任何页面
+- `assets/js/data.js`：`NM_SITE`（站点 / 邮箱 / 标语）、`NM_CATEGORIES`、`NM_TYPES`、`NM_ORIGINS`（来源标记）、`NM_ENTRIES`、`NM_RELATED_MEMES`（相似梗池）、`NM_DAY`（NM 的一天时间线）、`NM_IDEAS`、`NM_LAB`
+- 新增词条：在 `NM_ENTRIES` 追加一项，字段为 `id`（hash 用，小写连字符）、`name`、`en`（可空）、`category`（主分类）、`categories`（可跨多分类）、`origin`（来源标记）、`family`（多重释义分组，如 NMSL）、`type`、`verified`、`meaning`、`fun`、`tags`、`date`、`featured`；列表、首页精选、随机发现与详情弹层会即时读取，无需生成任何页面
 - 分类 `key`：`pinyin` / `homophone` / `english` / `workplace` / `abstract` / `reverse`（反向解读）；类型 `key`：`common` / `meme` / `creative` / `combo`，需与 CSS 里的 `.badge-*` 后缀一致
 - 来源标记 `origin`：`common`（常见用法，广泛使用的解释）/ `rewrite`（网络改写，趣味改写或二次解读）/ `original`（原创脑洞，用户或编辑创作）；卡片主徽章与详情弹层均展示，解读页可按标记筛选，关于页有说明卡
 - 样式：`assets/css/style.css`（中性色 + 紫色强调，Space Grotesk / Inter / Noto Sans SC 系统字体栈，无外部字体）
