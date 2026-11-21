@@ -268,25 +268,83 @@
     randomize();
   })();
 
-  /* ---------- 详情页：相关词条 / 复制 ---------- */
+  /* ---------- 词条详情弹层：hash 驱动，列表页内展开 ---------- */
   (function () {
-    var box = $('[data-related]');
-    var id = box && box.getAttribute('data-entry-id');
-    if (!box || !id) return;
-    var entry = ENTRIES.filter(function (e) { return e.id === id; })[0];
-    if (!entry) return;
+    var modal = $('[data-entry-modal]');
+    if (!modal) return;
+    var body = $('[data-modal-body]', modal);
+    var currentId = null;
 
-    var related = ENTRIES.filter(function (e) {
-      return e.id !== id && (e.category === entry.category || (e.tags || []).some(function (t) { return (entry.tags || []).indexOf(t) > -1; }));
-    }).slice(0, 5);
-    box.innerHTML = related.map(function (e) {
-      return '<a class="related-item" href="' + detailHref(e) + '"><span>' + esc(e.name) + '</span><span class="text-muted">' + esc(catLabel(e.category)) + ' →</span></a>';
-    }).join('') || '<p class="text-muted">暂无相关词条。</p>';
+    function findEntry(id) { return ENTRIES.filter(function (e) { return e.id === id; })[0]; }
 
-    var copyBtn = $('[data-detail-copy]');
-    copyBtn && copyBtn.addEventListener('click', function () {
-      copyText(entry.name + (entry.en ? ' (' + entry.en + ')' : '') + '：' + entry.meaning + '\n' + SITE.url + '/interpretations/' + entry.id + '/', '已复制词条与链接');
+    function render(entry) {
+      var related = ENTRIES.filter(function (e) {
+        return e.id !== entry.id && (e.category === entry.category || (e.tags || []).some(function (t) { return (entry.tags || []).indexOf(t) > -1; }));
+      }).slice(0, 5);
+      var tags = (entry.tags || []).map(function (t) { return '<span class="tag">' + esc(t) + '</span>'; }).join('');
+      var html =
+        '<div class="detail-head"><div>' +
+          '<p class="eyebrow">' + esc(catLabel(entry.category)) + ' · N × M Interpretation</p>' +
+          '<h2 class="detail-name">' + esc(entry.name) + '</h2>' +
+          (entry.en ? '<p class="detail-en en">' + esc(entry.en) + '</p>' : '') +
+          '<div class="detail-meta"><span class="' + badgeClass(entry.type) + '">' + esc(typeLabel(entry.type)) + '</span>' +
+            '<span class="tag">' + esc(catLabel(entry.category)) + '</span>' +
+            (entry.date ? '<span class="tag">收录于 ' + esc(entry.date) + '</span>' : '') +
+          '</div>' +
+        '</div></div>' +
+        '<div class="detail-body"><div class="detail-modal-grid">' +
+          '<div>' +
+            '<div class="detail-section"><h2>Meaning · 中文解释</h2><p>' + esc(entry.meaning) + '</p></div>' +
+            '<div class="detail-section"><h2>Fun Note · 趣味说明</h2><div class="detail-note">' + esc(entry.fun || '') + '</div>' +
+              (entry.verified === false ? '<div class="disclaimer">注：本条为创意解释，英文表述并非公认的标准缩写或通用说法。</div>' : '') +
+            '</div>' +
+            (tags ? '<div class="detail-section"><h2>Tags · 标签</h2><div class="card-foot" style="margin-top:0">' + tags + '</div></div>' : '') +
+            '<div class="detail-actions"><button class="btn btn-accent" type="button" data-modal-copy>复制词条</button></div>' +
+          '</div>' +
+          '<aside class="detail-aside"><h2>Related · 相关词条</h2><div class="related-list">' +
+            (related.map(function (e) { return '<a class="related-item" href="#' + esc(e.id) + '"><span>' + esc(e.name) + '</span><span class="text-muted">' + esc(catLabel(e.category)) + ' →</span></a>'; }).join('') || '<p class="text-muted">暂无相关词条。</p>') +
+          '</div></aside>' +
+        '</div></div>';
+      body.innerHTML = html;
+      var copyBtn = $('[data-modal-copy]', body);
+      copyBtn && copyBtn.addEventListener('click', function () {
+        copyText(entry.name + (entry.en ? ' (' + entry.en + ')' : '') + '：' + entry.meaning + '\n' + SITE.url + '/interpretations/#' + entry.id, '已复制词条与链接');
+      });
+    }
+
+    function open(id, pushHash) {
+      var entry = findEntry(id);
+      if (!entry) { close(); return; }
+      currentId = id;
+      render(entry);
+      modal.hidden = false;
+      document.body.style.overflow = 'hidden';
+      if (pushHash && location.hash !== '#' + id) location.hash = id;
+    }
+    function close() {
+      modal.hidden = true;
+      currentId = null;
+      document.body.style.overflow = '';
+    }
+
+    function sync() {
+      var id = decodeURIComponent((location.hash || '').replace(/^#/, ''));
+      if (id) open(id, false);
+      else close();
+    }
+
+    $$('[data-modal-close]', modal).forEach(function (el) { el.addEventListener('click', function () {
+      if (location.hash) { history.pushState('', document.title, location.pathname + location.search); }
+      close();
+    }); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !modal.hidden) {
+        if (location.hash) history.pushState('', document.title, location.pathname + location.search);
+        close();
+      }
     });
+    window.addEventListener('hashchange', sync);
+    sync();
   })();
 
   /* ---------- 脑洞组合 / 灵感实验室 ---------- */
