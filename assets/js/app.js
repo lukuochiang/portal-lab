@@ -239,46 +239,70 @@
     el('result-empty').hidden = true;
     el('result-body').hidden = false;
 
-    el('result-code').textContent = result.code;
-    el('result-a').textContent = result.a;
-    el('result-b').textContent = result.b;
-    el('result-ca').textContent = result.ca;
-    el('result-cb').textContent = result.cb;
-    el('result-name').textContent = result.name;
-    el('result-relation').textContent = result.relation;
-    el('result-index').textContent = String(result.index);
-    el('result-bar').style.width = result.index + '%';
-    el('result-setup').textContent = result.setup;
-    el('result-advantage').textContent = result.advantage;
-    el('result-conflict').textContent = result.conflict;
-    el('result-story').textContent = result.story;
-    el('result-note').textContent = result.notice;
-    el('result-tags').innerHTML = result.tags.map(function (t) {
-      return '<span class="tag">' + esc(t) + '</span>';
-    }).join('');
-
-    const text = E.shareText(result);
     const copyBtn = el('result-copy');
-    copyBtn.setAttribute('data-copy-text', text);
+    const shareBtn = el('result-share');
+    const posterBtn = el('result-poster');
+    const variantBtn = el('result-variant-btn');
+    const requestedVariant = Math.min(3, Math.max(0, Number(params.get('v')) || 0));
+    let variantIndex = requestedVariant;
+    let currentResult = requestedVariant ? E.variant(result, requestedVariant) : result;
+
+    function renderCurrent() {
+      const r = currentResult;
+      el('result-code').textContent = r.code;
+      el('result-a').textContent = r.a;
+      el('result-b').textContent = r.b;
+      el('result-ca').textContent = r.ca;
+      el('result-cb').textContent = r.cb;
+      el('result-name').textContent = r.name;
+      el('result-relation').textContent = r.relation;
+      el('result-index').textContent = String(r.index);
+      el('result-bar').style.width = r.index + '%';
+      el('result-setup').textContent = r.setup;
+      el('result-advantage').textContent = r.advantage;
+      el('result-conflict').textContent = r.conflict;
+      el('result-story').textContent = r.story;
+      el('result-note').textContent = r.notice;
+      el('result-tags').innerHTML = r.tags.map(function (t) {
+        return '<span class="tag">' + esc(t) + '</span>';
+      }).join('');
+      el('result-variant').textContent = r.variant
+        ? '平行宇宙 ' + String(r.variant).padStart(2, '0') + ' / 03'
+        : '原始档案 / 01';
+      const text = E.shareText(r);
+      copyBtn.setAttribute('data-copy-text', text);
+      shareBtn.setAttribute('data-share-text', text);
+    }
+
+    function applyVariant() {
+      variantIndex = (variantIndex + 1) % 4;
+      currentResult = variantIndex === 0 ? result : E.variant(result, variantIndex);
+      renderCurrent();
+      const url = global.location.pathname.replace(/[^/]*$/, '') + E.resultUrl(currentResult);
+      global.history.replaceState(null, '', url);
+      C.toast(variantIndex === 0 ? '已回到原始档案' : '已切换到平行宇宙 ' + String(variantIndex).padStart(2, '0'));
+    }
+
+    renderCurrent();
+
     copyBtn.addEventListener('click', function () {
-      C.copyText(text).then(function (ok) {
+      C.copyText(this.getAttribute('data-copy-text') || '').then(function (ok) {
         C.toast(ok ? '已复制完整报告' : '复制失败，请手动选择文本');
       });
     });
 
-    const shareBtn = el('result-share');
     shareBtn.addEventListener('click', function () {
-      C.share(text, global.location.href);
+      C.share(this.getAttribute('data-share-text') || '', global.location.href);
     });
 
-    const posterBtn = el('result-poster');
     posterBtn.addEventListener('click', function () {
-      P.download(result);
+      P.download(currentResult);
       C.toast('海报已生成');
     });
 
-    const againBtn = el('result-again');
-    againBtn.addEventListener('click', function () {
+    if (variantBtn) variantBtn.addEventListener('click', applyVariant);
+
+    el('result-again').addEventListener('click', function () {
       const pair = E.randomObjects(2);
       goResult(pair[0], pair[1]);
     });

@@ -123,6 +123,55 @@
     return out;
   }
 
+  function variant(base, n) {
+    if (!base || !n) return base;
+    const seed = hash32(base.key + '|V' + n);
+    const a = base.a;
+    const b = base.b;
+    const sameCategory = categoryOf(a) === categoryOf(b);
+    const relation = sameCategory
+      ? (seed % 2 === 0 ? '同频型' : '异常稳定型')
+      : D.RELATIONS[(seed >>> 3) % D.RELATIONS.length];
+    return Object.assign({}, base, {
+      code: base.code + '-V' + n,
+      variant: n,
+      featured: false,
+      name: fill(D.NAME_TEMPLATES[(seed >>> 1) % D.NAME_TEMPLATES.length], a, b),
+      relation: relation,
+      tags: pickUnique(D.TAG_POOL, seed >>> 5, 3),
+      index: 62 + (seed % 38),
+      setup: fill(D.SETUPS[(seed >>> 7) % D.SETUPS.length], a, b),
+      advantage: D.ADVANTAGES[(seed >>> 11) % D.ADVANTAGES.length],
+      conflict: D.CONFLICTS[(seed >>> 13) % D.CONFLICTS.length],
+      story: fill(D.STORIES[(seed >>> 17) % D.STORIES.length], a, b)
+    });
+  }
+
+  function localDate(date) {
+    const d = date || new Date();
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, '0');
+    const day = String(d.getDate()).padStart(2, '0');
+    return y + '-' + m + '-' + day;
+  }
+
+  function daily(dateStr) {
+    const date = /^\d{4}-\d{2}-\d{2}$/.test(dateStr || '') ? dateStr : localDate();
+    const seed = hash32('DAILY|' + date);
+    const pool = D.OBJECTS;
+    let i = seed % pool.length;
+    let j = (seed >>> 7) % pool.length;
+    if (i === j) j = (j + 1) % pool.length;
+    const r = generate(pool[i].name, pool[j].name);
+    if (!r) return null;
+    r.date = date;
+    r.code = 'DAILY-' + date.replace(/-/g, '');
+    r.hint = D.DAILY_HINTS[(seed >>> 11) % D.DAILY_HINTS.length];
+    r.yi = D.DAILY_YI[(seed >>> 15) % D.DAILY_YI.length];
+    r.ji = D.DAILY_JI[(seed >>> 19) % D.DAILY_JI.length];
+    return r;
+  }
+
   function shareText(result) {
     if (!result) return '';
     return [
@@ -139,7 +188,9 @@
   }
 
   function resultUrl(result) {
-    return 'result.html?a=' + encodeURIComponent(result.a) + '&b=' + encodeURIComponent(result.b);
+    let url = 'result.html?a=' + encodeURIComponent(result.a) + '&b=' + encodeURIComponent(result.b);
+    if (result && result.variant) url += '&v=' + result.variant;
+    return url;
   }
 
   global.CP_ENGINE = {
@@ -148,6 +199,9 @@
     hash32: hash32,
     categoryOf: categoryOf,
     generate: generate,
+    variant: variant,
+    daily: daily,
+    localDate: localDate,
     randomObjects: randomObjects,
     shareText: shareText,
     resultUrl: resultUrl

@@ -31,25 +31,30 @@
     }
   }
 
+  const THEME_LABELS = { system: '跟随系统', light: '日间', dark: '夜间' };
+  const THEME_NEXT = { system: 'light', light: 'dark', dark: 'system' };
+
   function applyTheme(choice) {
     const root = document.documentElement;
     root.dataset.themeChoice = choice;
     root.dataset.theme = actualTheme(choice);
-    const buttons = document.querySelectorAll('[data-theme-choice]');
-    for (let i = 0; i < buttons.length; i += 1) {
-      buttons[i].setAttribute('aria-pressed', buttons[i].getAttribute('data-theme-choice') === choice ? 'true' : 'false');
+    const btn = document.querySelector('[data-theme-cycle]');
+    if (btn) {
+      const label = '当前：' + THEME_LABELS[choice] + '，点击切换为' + THEME_LABELS[THEME_NEXT[choice]];
+      btn.setAttribute('title', label);
+      btn.setAttribute('aria-label', label);
     }
   }
 
   function initTheme() {
     applyTheme(storedChoice());
 
-    const buttons = document.querySelectorAll('[data-theme-choice]');
-    for (let i = 0; i < buttons.length; i += 1) {
-      buttons[i].addEventListener('click', function () {
-        const choice = this.getAttribute('data-theme-choice');
-        try { global.localStorage.setItem(KEY, choice); } catch (e) { /* 无痕模式忽略 */ }
-        applyTheme(choice);
+    const btn = document.querySelector('[data-theme-cycle]');
+    if (btn) {
+      btn.addEventListener('click', function () {
+        const next = THEME_NEXT[storedChoice()] || 'system';
+        try { global.localStorage.setItem(KEY, next); } catch (e) { /* 无痕模式忽略 */ }
+        applyTheme(next);
       });
     }
 

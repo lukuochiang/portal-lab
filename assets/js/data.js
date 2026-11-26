@@ -394,9 +394,46 @@
     }
   ];
 
+  const DAILY_HINTS = [
+    '今天的化学反应发生在最不像的地方。',
+    '两个对象之间隔着一条看不见的信号线。',
+    '这不是官配，但某一瞬间比官配还好嗑。',
+    '今天的重点不是结果，而是它们为什么会相遇。',
+    '这组 CP 的危险之处在于：越解释越像真的。',
+    'CP 感来自一种奇怪的同步率。',
+    '它们可能不是同类，但一定是同谋。',
+    '今日推荐：先嗑为敬，明天再复盘。',
+    '关系不确定，氛围很确定。',
+    '这一签适合收藏，也适合拿去拉郎。'
+  ];
+
+  const DAILY_YI = ['拉郎', '表白', '考古', '换头像', '组 CP', '发呆', '安利', '写同人', '对暗号', '熬夜'];
+  const DAILY_JI = ['强行官配', '逆 CP', '解释太多', '冲动下单', '抢沙发', '熬夜', '认真计较', '艾特对家'];
+
+  const MATCH_PAIRS = [
+    { a: '咖啡', b: '代码' },
+    { a: '猫', b: '纸箱' },
+    { a: '太阳', b: '月亮' },
+    { a: '程序员', b: '产品经理' },
+    { a: '火锅', b: '冰淇淋' },
+    { a: '键盘', b: '鼠标' },
+    { a: '周一', b: '周五' },
+    { a: '雨伞', b: '晴天' }
+  ];
+
+  const SPIN_TWISTS = [
+    '信号稳定，建议立刻配对。',
+    '磁场混乱，但结果意外好看。',
+    '指针犹豫了三秒，这说明它很认真。',
+    '本轮信号带有轻微离谱属性。',
+    '系统提示：这组值得截图。',
+    '频率对上了，逻辑没对上。'
+  ];
+
   global.CP_DATA = {
     SITE, OBJECTS, CATEGORY_HINTS, FEATURED,
     NAME_TEMPLATES, RELATIONS, TAG_POOL, SETUPS, ADVANTAGES, CONFLICTS, STORIES,
-    TACIT_QUESTIONS, PERSONA_QUESTIONS, PERSONA_TYPES, LEXICON, RANKS
+    TACIT_QUESTIONS, PERSONA_QUESTIONS, PERSONA_TYPES, LEXICON, RANKS,
+    DAILY_HINTS, DAILY_YI, DAILY_JI, MATCH_PAIRS, SPIN_TWISTS
   };
 })(window);
