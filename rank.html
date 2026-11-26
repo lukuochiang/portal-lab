@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CP 排行榜 — CP LAB</title>
+  <meta name="description" content="今日热门、最离谱组合、最有默契、冷门 CP——编辑精选，非实时投票。">
+  <meta name="theme-color" content="#F7F4EA">
+  <link rel="canonical" href="https://cp.fs.kg/rank.html">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <script>
+    (function () {
+      try {
+        var c = localStorage.getItem('cp.theme') || 'system';
+        var t = (c === 'light' || c === 'dark') ? c : (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.dataset.themeChoice = c;
+        document.documentElement.dataset.theme = t;
+      } catch (e) { document.documentElement.dataset.theme = 'light'; }
+    })();
+  </script>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="rank">
+  <header class="topbar">
+    <div class="wrap topbar__inner">
+      <a class="brand" href="index.html" aria-label="CP LAB 首页">
+        <span class="brand__mark">CP<em>▣</em></span><span class="brand__lab">关系研究所</span>
+      </a>
+      <div class="topbar__meta"><span class="signal-dot"></span> ARCHIVE / RANKING</div>
+      <nav class="site-nav" data-nav aria-label="主导航">
+        <a href="index.html">首页</a><a href="lab.html">实验台</a>
+        <a href="tacit.html">默契</a><a href="persona.html">人格</a><a href="lexicon.html">词典</a><a class="is-current" href="rank.html">榜单</a>
+      </nav>
+      <div class="theme-switch" aria-label="主题切换">
+        <button type="button" data-theme-choice="system" aria-pressed="false" title="跟随系统">A</button>
+        <button type="button" data-theme-choice="light" aria-pressed="false" title="日间">L</button>
+        <button type="button" data-theme-choice="dark" aria-pressed="false" title="夜间">D</button>
+      </div>
+      <button class="menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-label="展开导航">≡</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="page-head">
+      <span class="page-head__meta">MODULE F / EDITOR'S LIST</span>
+      <h1>CP 排行榜</h1>
+      <p>第一阶段采用系统预设与编辑精选数据。这里没有真实用户投票，也没有实时统计——所有栏目都明确标注了数据来源。</p>
+    </div>
+    <div class="rank-groups" id="rank-groups"></div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="site-footer__grid">
+        <div><div class="site-footer__brand">CP<em>.</em>FS.KG</div><p>万物皆可 CP。<br>Everything Has a Pair.</p></div>
+        <div><h3>NAVIGATION</h3><ul><li><a href="index.html">返回首页</a></li><li><a href="lab.html">配对实验台</a></li><li><a href="about.html">关于 CP LAB</a></li></ul></div>
+        <div><h3>NOTICE</h3><ul><li>榜单为编辑精选，非实时投票。</li><li>不伪造真实用户数量或投票数据。</li></ul></div>
+      </div>
+      <div class="site-footer__meta"><span data-hostname>cp.fs.kg</span><span>© 2026 CP LAB · <span data-year>2026</span></span></div>
+    </div>
+  </footer>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/engine.js"></script>
+  <script src="assets/js/common.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script>CP_COMMON.init(); CP_APP.init();</script>
+</body>
+</html>

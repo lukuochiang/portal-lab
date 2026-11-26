@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CP 人格测试 — CP LAB</title>
+  <meta name="description" content="6 道二选一，测出你的 CP 角色人格：主动型、傲娇型、理性型、同频型等 16 种报告。">
+  <meta name="theme-color" content="#F7F4EA">
+  <link rel="canonical" href="https://cp.fs.kg/persona.html">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <script>
+    (function () {
+      try {
+        var c = localStorage.getItem('cp.theme') || 'system';
+        var t = (c === 'light' || c === 'dark') ? c : (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.dataset.themeChoice = c;
+        document.documentElement.dataset.theme = t;
+      } catch (e) { document.documentElement.dataset.theme = 'light'; }
+    })();
+  </script>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="persona">
+  <header class="topbar">
+    <div class="wrap topbar__inner">
+      <a class="brand" href="index.html" aria-label="CP LAB 首页">
+        <span class="brand__mark">CP<em>▣</em></span><span class="brand__lab">关系研究所</span>
+      </a>
+      <div class="topbar__meta"><span class="signal-dot"></span> TEST 02 / PERSONA</div>
+      <nav class="site-nav" data-nav aria-label="主导航">
+        <a href="index.html">首页</a><a href="lab.html">实验台</a>
+        <a href="tacit.html">默契</a><a class="is-current" href="persona.html">人格</a><a href="lexicon.html">词典</a><a href="rank.html">榜单</a>
+      </nav>
+      <div class="theme-switch" aria-label="主题切换">
+        <button type="button" data-theme-choice="system" aria-pressed="false" title="跟随系统">A</button>
+        <button type="button" data-theme-choice="light" aria-pressed="false" title="日间">L</button>
+        <button type="button" data-theme-choice="dark" aria-pressed="false" title="夜间">D</button>
+      </div>
+      <button class="menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-label="展开导航">≡</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="page-head">
+      <span class="page-head__meta">TEST 02 / PERSONALITY SIGNAL</span>
+      <h1>CP 人格测试</h1>
+      <p>6 道二选一。结果由四个维度组合而成：主动 / 被动、直球 / 傲娇、理性 / 感性、互补 / 同频。每个答案都会计入对应维度。</p>
+    </div>
+
+    <div class="quiz-shell">
+      <section class="quiz-card" id="persona-start">
+        <span class="mono" style="color:var(--orange);letter-spacing:.14em;font-size:12px">STEP 00 / 校准频率</span>
+        <h2 style="font-family:var(--sans);font-size:38px;margin:12px 0 8px">你哪一种 CP 角色？</h2>
+        <p class="muted">不需要想太久，按第一直觉选。报告会展示四个维度的得分分布。</p>
+        <button class="btn btn--blue" type="button" id="persona-start-btn" style="margin-top:24px">开始测试 ↗</button>
+      </section>
+
+      <section class="quiz-card" id="persona-quiz" hidden>
+        <div class="quiz-progress"><span class="quiz-badge">PERSONA SCAN</span><span id="persona-progress">01 / 06</span></div>
+        <h2 class="quiz-question" id="persona-question" style="margin-top:28px"></h2>
+        <div class="options options--two" id="persona-options"></div>
+      </section>
+
+      <section class="report-panel" id="persona-report" hidden>
+        <span class="report-panel__label">PROFILE / 人格报告</span>
+        <span class="persona-code" id="persona-code">TYPE / ----</span>
+        <h2 id="persona-type">—</h2>
+        <p id="persona-desc" style="font-size:18px"></p>
+        <div id="persona-traits" style="margin:18px 0"></div>
+        <div class="dim-list" id="persona-dims"></div>
+        <div class="report__section"><h3>适配提示 / BEST MATCH</h3><p id="persona-best"></p></div>
+        <div class="btn-row" style="margin-top:26px">
+          <button class="btn btn--orange" type="button" id="persona-share">分享人格 ↗</button>
+          <button class="btn" type="button" id="persona-copy">复制报告</button>
+          <button class="btn btn--ghost" type="button" id="persona-restart">重新测试</button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="site-footer__grid">
+        <div><div class="site-footer__brand">CP<em>.</em>FS.KG</div><p>万物皆可 CP。<br>Everything Has a Pair.</p></div>
+        <div><h3>NAVIGATION</h3><ul><li><a href="index.html">返回首页</a></li><li><a href="lab.html">配对实验台</a></li><li><a href="about.html">关于 CP LAB</a></li></ul></div>
+        <div><h3>NOTICE</h3><ul><li>人格类型仅为娱乐化标签，不构成心理测评。</li><li>测试答案通过链接参数传递，不上传服务器。</li></ul></div>
+      </div>
+      <div class="site-footer__meta"><span data-hostname>cp.fs.kg</span><span>© 2026 CP LAB · <span data-year>2026</span></span></div>
+    </div>
+  </footer>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/engine.js"></script>
+  <script src="assets/js/common.js"></script>
+  <script src="assets/js/quiz.js"></script>
+  <script>CP_COMMON.init(); CP_QUIZ.init();</script>
+</body>
+</html>
