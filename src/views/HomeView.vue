@@ -6,11 +6,14 @@ import CategoryGrid from '@/components/CategoryGrid.vue'
 import DotField from '@/components/DotField.vue'
 import ProductGrid from '@/components/ProductGrid.vue'
 import SearchField from '@/components/SearchField.vue'
+import SkillGrid from '@/components/SkillGrid.vue'
 import { categories, categoryLabel } from '@/data/categories'
 import { featuredProducts, products } from '@/data/products'
+import { skillCollections, skills } from '@/data/skills'
 
 const route = useRoute()
 const router = useRouter()
+const featuredSkills = skills.filter((skill) => skill.featured).slice(0, 3)
 
 const term = ref('')
 const selectedCategory = ref('all')
@@ -158,10 +161,28 @@ function resetFilters() {
       </div>
     </section>
 
+    <section id="skills" class="section shell" aria-labelledby="skills-title">
+      <div class="section__head">
+        <div>
+          <p class="eyebrow">03 / Skills</p>
+          <h2 id="skills-title" class="section__title">From tools to practice</h2>
+          <p class="section__aside">Discover practical skills, workflows and step-by-step guides.</p>
+        </div>
+        <RouterLink to="/skills" class="text-link">Open skills <span aria-hidden="true">↗</span></RouterLink>
+      </div>
+      <SkillGrid :items="featuredSkills" />
+      <div class="skills-preview__collections">
+        <span>按目标组织</span>
+        <RouterLink v-for="collection in skillCollections.slice(0, 3)" :key="collection.slug" :to="`/collections/${collection.slug}`">
+          {{ collection.title }} <span aria-hidden="true">↗</span>
+        </RouterLink>
+      </div>
+    </section>
+
     <section id="explore" class="section shell" aria-labelledby="explore-title">
       <div class="section__head">
         <div>
-          <p class="eyebrow">03 / Explore</p>
+          <p class="eyebrow">04 / Explore</p>
           <h2 id="explore-title" class="section__title">The whole universe</h2>
         </div>
         <p class="section__aside">Search, filter and sort the full directory.</p>

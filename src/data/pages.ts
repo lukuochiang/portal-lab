@@ -17,7 +17,7 @@ export const infoPages: Record<string, InfoPage> = {
     eyebrow: 'About Dots',
     title: 'A map for the AI universe.',
     intro:
-      'Dots is an independent directory for discovering AI products worth knowing about — assistants, agents, search tools and creative applications, all in one calm place.',
+      'Dots is an independent directory for discovering AI products worth knowing about — assistants, agents, search tools and creative applications — and the practical skills for putting them to work.',
     sections: [
       {
         heading: 'The idea',
@@ -26,9 +26,15 @@ export const infoPages: Record<string, InfoPage> = {
         ],
       },
       {
+        heading: 'Skills, not just tools',
+        paragraphs: [
+          'The Skills section collects practical workflows, prompts and step-by-step guides. Each skill explains the problem it solves, the preparation it needs, the steps to follow, and where to check the source. Collections group skills around a goal rather than a tool.',
+        ],
+      },
+      {
         heading: 'How entries are written',
         paragraphs: [
-          'Descriptions are short and factual. We link to official product websites and avoid claims about pricing, availability or capabilities that cannot be checked at the source.',
+          'Descriptions are short and factual. We link to official product websites and avoid claims about pricing, availability or capabilities that cannot be checked at the source. Skill entries are marked as editorial examples until each one has been verified and replaced.',
         ],
       },
       {

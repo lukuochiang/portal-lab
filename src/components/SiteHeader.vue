@@ -19,6 +19,7 @@ watch(() => route.fullPath, () => (menuOpen.value = false))
 
       <nav class="site-nav" :class="{ 'site-nav--open': menuOpen }" aria-label="Main navigation">
         <RouterLink to="/" exact-active-class="is-active">Discover</RouterLink>
+        <RouterLink to="/skills">Skills</RouterLink>
         <RouterLink :to="{ path: '/', hash: '#categories' }">Categories</RouterLink>
         <RouterLink to="/submit">Submit a Product</RouterLink>
       </nav>

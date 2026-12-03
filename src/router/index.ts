@@ -27,6 +27,45 @@ const router = createRouter({
       props: true,
     },
     {
+      path: '/skills',
+      name: 'skills',
+      component: () => import('@/views/SkillsView.vue'),
+      meta: {
+        title: 'Skills — Dots',
+        description: 'Learn a skill. Get things done. Discover practical skills, workflows and guides for everyday work.',
+      },
+    },
+    {
+      path: '/skills/:slug',
+      name: 'skill-detail',
+      component: () => import('@/views/SkillDetailView.vue'),
+      props: true,
+    },
+    {
+      path: '/collections',
+      name: 'collections',
+      component: () => import('@/views/CollectionsView.vue'),
+      meta: {
+        title: 'Skill Collections — Dots',
+        description: 'Goal-based collections of practical skills, AI workflows and step-by-step guides.',
+      },
+    },
+    {
+      path: '/collections/:slug',
+      name: 'collection-detail',
+      component: () => import('@/views/CollectionDetailView.vue'),
+      props: true,
+    },
+    {
+      path: '/submit-skill',
+      name: 'submit-skill',
+      component: () => import('@/views/SubmitSkillView.vue'),
+      meta: {
+        title: 'Submit a Skill — Dots',
+        description: 'Write down a method you actually use as steps others can follow.',
+      },
+    },
+    {
       path: '/about',
       name: 'about',
       component: () => import('@/views/InfoView.vue'),

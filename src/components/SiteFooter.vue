@@ -18,6 +18,12 @@ const year = new Date().getFullYear()
           <RouterLink :to="{ path: '/', hash: '#explore' }">All products</RouterLink>
         </div>
         <div class="site-footer__column">
+          <h2>Skills</h2>
+          <RouterLink to="/skills">Skill directory</RouterLink>
+          <RouterLink to="/collections">Collections</RouterLink>
+          <RouterLink to="/submit-skill">Submit a Skill</RouterLink>
+        </div>
+        <div class="site-footer__column">
           <h2>Site</h2>
           <RouterLink to="/about">About Dots</RouterLink>
           <RouterLink to="/submit">Submit a Product</RouterLink>

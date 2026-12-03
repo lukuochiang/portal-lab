@@ -34,6 +34,12 @@ watchEffect(() => {
       </section>
     </div>
 
+    <div v-if="props.page === 'submit'" class="info__cross">
+      <p class="eyebrow">Also on Dots</p>
+      <p>想分享的是一个方法或工作流？到技能提交页生成结构化条目。</p>
+      <RouterLink to="/submit-skill" class="text-link">提交技能 <span aria-hidden="true">↗</span></RouterLink>
+    </div>
+
     <div v-if="content.action" class="info__action">
       <RouterLink v-if="isInternal(content.action.href)" :to="content.action.href" class="button button--primary">
         {{ content.action.label }} <span aria-hidden="true">↗</span>
