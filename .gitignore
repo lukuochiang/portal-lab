@@ -1,0 +1,32 @@
+# 依赖与构建产物
+node_modules/
+dist/
+.vercel/
+
+# 包管理器锁文件：dots/ 统一使用 pnpm
+package-lock.json
+npm-shrinkwrap.json
+yarn.lock
+
+# IDE / 编辑器
+.idea/
+.vscode/
+*.iml
+
+# 系统文件
+.DS_Store
+Thumbs.db
+
+# 日志与临时文件
+*.log
+*.tmp
+*.swp
+
+# 环境变量与本地配置
+.env
+.env.local
+.env.*.local
+
+# Python（dots/tools/generate-assets.py）
+__pycache__/
+*.pyc
