@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>每日 CP 签 — CP LAB</title>
+  <meta name="description" content="每天一签，由日期确定性生成一组 CP、今日嗑点与宜忌。可回看任意日期。">
+  <meta name="theme-color" content="#F7F4EA">
+  <link rel="canonical" href="https://cp.fs.kg/daily.html">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <script>
+    (function () {
+      try {
+        const c = localStorage.getItem('cp.theme') || 'system';
+        const t = (c === 'light' || c === 'dark') ? c : (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.dataset.themeChoice = c;
+        document.documentElement.dataset.theme = t;
+      } catch (e) { document.documentElement.dataset.theme = 'light'; }
+    })();
+  </script>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="daily">
+  <header class="topbar">
+    <div class="wrap topbar__inner">
+      <a class="brand" href="index.html" aria-label="CP LAB 首页"><span class="brand__mark">CP<em>▣</em></span><span class="brand__lab">关系研究所</span></a>
+      <div class="topbar__meta"><span class="signal-dot"></span> DAILY / SIGNAL</div>
+      <nav class="site-nav" data-nav aria-label="主导航">
+        <a href="index.html">首页</a><a href="lab.html">实验台</a><a href="play.html">玩法</a><a class="is-current" href="daily.html">每日签</a><a href="tacit.html">默契</a><a href="persona.html">人格</a><a href="lexicon.html">词典</a><a href="rank.html">榜单</a>
+      </nav>
+      <button class="theme-toggle" type="button" data-theme-cycle aria-label="切换主题" title="切换主题">
+        <svg class="theme-icon theme-icon--system" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1"></rect><path d="M8 20h8M12 16v4"></path></svg>
+        <svg class="theme-icon theme-icon--light" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"></path></svg>
+        <svg class="theme-icon theme-icon--dark" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"></path></svg>
+      </button>
+      <button class="menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-label="展开导航">≡</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="page-head">
+      <span class="page-head__meta">DAILY SIGNAL / 每日 CP 签</span>
+      <h1>今天嗑哪一对？</h1>
+      <p>由日期确定性生成一组 CP 与今日嗑点。同一天无论谁来打开，结果都一样；也可以回看其他日期。</p>
+    </div>
+
+    <div class="result-grid">
+      <article class="report daily-report">
+        <span class="report__code" id="daily-code">DAILY-00000000</span>
+        <div class="daily-date" id="daily-date">0000-00-00</div>
+        <h1 id="daily-name">—</h1>
+        <p class="report__pair"><em id="daily-a">A</em> × <em id="daily-b">B</em> <span class="mono muted" style="font-size:11px">（<span id="daily-relation">—</span>）</span></p>
+        <div class="metric">
+          <div class="metric__top"><span class="metric__num"><span id="daily-index">0</span>%</span><span class="metric__label">今日 CP 指数<br>娱乐化评分 / 非科学测量</span></div>
+          <div class="metric__bar"><i id="daily-bar" style="width:0%"></i></div>
+        </div>
+        <div id="daily-tags"></div>
+        <div class="report__section"><h3>今日嗑点 / FIELD NOTE</h3><p id="daily-hint"></p></div>
+        <div class="report__section"><h3>信号设定 / SETUP</h3><p id="daily-setup"></p></div>
+        <div class="daily-yiji">
+          <div><span>宜</span><strong id="daily-yi"></strong></div>
+          <div><span>忌</span><strong id="daily-ji"></strong></div>
+        </div>
+      </article>
+
+      <aside>
+        <div class="side-card side-card--blue">
+          <h2>换一天看看</h2>
+          <input id="daily-input" type="date" aria-label="选择日期" style="width:100%;border:3px solid #fff;background:transparent;color:#fff;padding:10px;font-family:var(--mono);margin-bottom:16px">
+          <div class="daily-week" id="daily-week"></div>
+          <p class="mono" style="font-size:11px;margin:14px 0 0;opacity:.85">回看功能仅按日期重新计算，不代表当天真实发生过。</p>
+        </div>
+        <div class="side-card">
+          <h2>把今日签带走</h2>
+          <div class="side-actions">
+            <a class="btn btn--orange" id="daily-open" href="result.html">查看完整报告 ↗</a>
+            <button class="btn" type="button" id="daily-poster">生成海报 ↓</button>
+            <button class="btn" type="button" id="daily-copy">复制今日签</button>
+            <button class="btn btn--ghost" type="button" id="daily-share">分享 ↗</button>
+          </div>
+        </div>
+        <div class="side-card">
+          <h2>其他玩法</h2>
+          <div class="side-links"><a href="play.html">配对转盘</a><a href="match.html">CP 对对碰</a><a href="lab.html">自定义配对</a></div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="site-footer__grid">
+        <div><div class="site-footer__brand">CP<em>.</em>FS.KG</div><p>万物皆可 CP。<br>Everything Has a Pair.</p></div>
+        <div><h3>NAVIGATION</h3><ul><li><a href="play.html">玩法游乐场</a></li><li><a href="match.html">CP 对对碰</a></li><li><a href="about.html">关于 CP LAB</a></li></ul></div>
+        <div><h3>NOTICE</h3><ul><li>每日签按日期确定性生成，非真实预测。</li><li>所有指数为娱乐化评分，非真实科学测量。</li></ul></div>
+      </div>
+      <div class="site-footer__meta"><span data-hostname>cp.fs.kg</span><span>© 2026 CP LAB · <span data-year>2026</span></span></div>
+    </div>
+  </footer>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/engine.js"></script>
+  <script src="assets/js/common.js"></script>
+  <script src="assets/js/poster.js"></script>
+  <script src="assets/js/games.js"></script>
+  <script>CP_COMMON.init(); CP_GAMES.init();</script>
+</body>
+</html>

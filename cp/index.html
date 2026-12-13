@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CP LAB — 万物皆可 CP</title>
+  <meta name="description" content="CP LAB 关系研究所：万物皆可 CP。随机配对实验、默契测试、人格测试与 CP 文化词典，一切都可以被配对。">
+  <meta name="theme-color" content="#F7F4EA">
+  <link rel="canonical" href="https://cp.fs.kg/">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="CP LAB — 万物皆可 CP">
+  <meta property="og:description" content="两个毫不相关的存在，也许有着意想不到的化学反应。">
+  <meta name="twitter:card" content="summary_large_image">
+  <script>
+    (function () {
+      try {
+        const c = localStorage.getItem('cp.theme') || 'system';
+        const t = (c === 'light' || c === 'dark') ? c : (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.dataset.themeChoice = c;
+        document.documentElement.dataset.theme = t;
+      } catch (e) { document.documentElement.dataset.theme = 'light'; }
+    })();
+  </script>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="home">
+  <header class="topbar">
+    <div class="wrap topbar__inner">
+      <a class="brand" href="index.html" aria-label="CP LAB 首页">
+        <span class="brand__mark">CP<em>▣</em></span>
+        <span class="brand__lab">关系研究所</span>
+      </a>
+      <div class="topbar__meta"><span class="signal-dot"></span> SIGNAL 88.6 / VOL.01</div>
+      <nav class="site-nav" data-nav aria-label="主导航"><a class="is-current" href="index.html">首页</a><a href="lab.html">实验台</a><a href="play.html">玩法</a><a href="daily.html">每日签</a><a href="tacit.html">默契</a><a href="persona.html">人格</a><a href="lexicon.html">词典</a><a href="rank.html">榜单</a></nav>
+      <button class="theme-toggle" type="button" data-theme-cycle aria-label="切换主题" title="切换主题">
+        <svg class="theme-icon theme-icon--system" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1"></rect><path d="M8 20h8M12 16v4"></path></svg>
+        <svg class="theme-icon theme-icon--light" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"></path></svg>
+        <svg class="theme-icon theme-icon--dark" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"></path></svg>
+      </button>
+      <button class="menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-label="展开导航">≡</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero wrap">
+      <div class="hero-grid">
+        <div class="hero__copy">
+          <span class="eyebrow">▣ CP LAB / 关系信号实验</span>
+          <h1>万物皆可 CP。</h1>
+          <p class="hero__intro">两个毫不相关的存在，也许有着意想不到的化学反应。</p>
+          <p class="hero__meta">PAIRING CULTURE / RELATIONSHIP EXPERIMENT / INTERNET MEME</p>
+          <div class="hero__actions">
+            <a class="btn btn--orange" href="#console">开始一次配对实验 ↗</a>
+            <a class="btn btn--ghost" href="lab.html">自定义两个对象 →</a>
+          </div>
+          <p class="hero__foot">本实验室不提供婚恋服务，只提供奇怪但合理的组合。</p>
+        </div>
+
+        <div class="console" id="console">
+          <span class="sticker sticker--one">SIGNAL LIVE</span>
+          <span class="sticker sticker--two">非科学测量</span>
+          <div class="console__title">随机 CP 实验装置 <span class="mono" style="font-size:11px;color:var(--muted)">/ EXP-0826</span></div>
+          <div class="console__slots">
+            <div class="slot-box" data-label="对象 A"><strong id="home-slot-a">待机</strong><small>INPUT / A</small></div>
+            <div class="slot-cross">×</div>
+            <div class="slot-box" data-label="对象 B"><strong id="home-slot-b">待机</strong><small>INPUT / B</small></div>
+          </div>
+          <div class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="console__actions">
+            <button class="btn btn--blue" type="button" id="home-random">随机配一对 ↗</button>
+            <a class="btn" href="lab.html">自定义配对 →</a>
+          </div>
+
+          <div class="live-result" id="home-result" hidden>
+            <div class="live-result__top">
+              <h3 id="home-result-name">—</h3>
+              <span class="live-result__index"><span id="home-result-index">0</span>%</span>
+            </div>
+            <p class="mono" id="home-result-relation" style="color:var(--blue);font-size:12px;margin:0"></p>
+            <p class="live-result__setup" id="home-result-setup"></p>
+            <div id="home-result-tags"></div>
+            <div class="live-result__foot">
+              <a class="btn btn--orange btn--small" id="home-open" href="result.html">查看完整报告 ↗</a>
+              <button class="btn btn--small" type="button" id="home-again">再配一次</button>
+              <button class="btn btn--small" type="button" id="home-copy">复制结果</button>
+              <button class="btn btn--small" type="button" id="home-poster">生成海报</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker__track">
+        <span>▣ 咖啡 × 代码 / 加班续命组</span><span>▣ 猫 × 纸箱 / 主子与豪宅</span><span>▣ 万物皆可 CP</span>
+        <span>▣ 咖啡 × 代码 / 加班续命组</span><span>▣ 猫 × 纸箱 / 主子与豪宅</span><span>▣ 万物皆可 CP</span>
+      </div>
+    </div>
+
+    <section class="section wrap" id="hot">
+      <div class="section-head">
+        <h2>今日热门 CP</h2>
+        <span>编辑观察 / 非实时数据 / 按档案编号排列</span>
+      </div>
+      <div class="mag-grid">
+        <div id="home-hot-list"></div>
+        <div>
+          <div class="mini-card" id="home-log"></div>
+          <p class="mono muted" style="font-size:11px;margin-top:18px">↑ 最近一次实验记录。点击左侧榜单可查看完整报告。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap" id="absurd">
+      <div class="odd-story">
+        <span class="odd-story__label">WEEKLY / 本周最离谱组合</span>
+        <h3>太阳 × 月亮<br>昼夜交接组</h3>
+        <p>一个负责升起，一个负责下班。它们从不抢班，也从不真正碰面，却维持着宇宙里最稳定的轮值协议。</p>
+        <a href="result.html?a=%E5%A4%AA%E9%98%B3&amp;b=%E6%9C%88%E4%BA%AE">查看实验报告 ↗</a>
+      </div>
+    </section>
+
+    <section class="section wrap" id="lexicon">
+      <div class="section-head">
+        <h2>CP 文化词典</h2>
+        <span>理解一切奇怪组合所需的术语</span>
+      </div>
+      <div class="lex-strip" id="home-lexicon-strip"></div>
+      <p style="margin-top:18px"><a class="btn btn--ghost btn--small" href="lexicon.html">翻阅完整词典 →</a></p>
+    </section>
+
+    <section class="section wrap" id="tests">
+      <div class="section-head">
+        <h2>把关系交给大家测</h2>
+        <span>两套完整测试 / 有问答 / 有评分规则 / 可分享</span>
+      </div>
+      <div class="test-grid">
+        <article class="test-card">
+          <span class="test-card__no">TEST 01 / 双人</span>
+          <h3>CP 默契测试</h3>
+          <p>8 道题，两个人分别作答。页面会列出你们的相同答案与分歧答案，并公开评分规则。</p>
+          <a class="btn btn--blue btn--small" href="tacit.html">开始测试 ↗</a>
+        </article>
+        <article class="test-card">
+          <span class="test-card__no">TEST 02 / 单人</span>
+          <h3>CP 人格测试</h3>
+          <p>6 道二选一，测出你属于主动型、傲娇型、理性型还是同频型 CP 角色。</p>
+          <a class="btn btn--orange btn--small" href="persona.html">开始测试 ↗</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="section wrap" id="more-play">
+      <div class="section-head">
+        <h2>更多玩法</h2>
+        <span>不是装饰入口 / 每一个都能真的玩</span>
+      </div>
+      <div class="play-grid">
+        <a class="play-card" href="play.html">
+          <span class="play-card__no">GAME 01 / ROULETTE</span>
+          <h3>配对转盘</h3>
+          <p>两个信号轮各自转动，停下来后合成 CP 报告。指针结果每次都不同。</p>
+          <span class="play-card__go">去转一轮 ↗</span>
+        </a>
+        <a class="play-card play-card--blue" href="daily.html">
+          <span class="play-card__no">GAME 02 / DAILY</span>
+          <h3>每日 CP 签</h3>
+          <p>按日期生成今日 CP、嗑点与宜忌，还可以回看过去的任意一天。</p>
+          <span class="play-card__go">抽今日签 ↗</span>
+        </a>
+        <a class="play-card" href="match.html">
+          <span class="play-card__no">GAME 03 / MEMORY</span>
+          <h3>CP 对对碰</h3>
+          <p>16 张卡片，8 组 CP。翻牌次数和用时都会计入最后的记忆默契分。</p>
+          <span class="play-card__go">开始配对 ↗</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="site-footer__grid">
+        <div>
+          <div class="site-footer__brand">CP<em>.</em>FS.KG</div>
+          <p>万物皆可 CP。<br>Everything Has a Pair.</p>
+        </div>
+        <div>
+          <h3>NAVIGATION</h3>
+          <ul><li><a href="play.html">玩法游乐场</a></li><li><a href="daily.html">每日 CP 签</a></li><li><a href="match.html">CP 对对碰</a></li><li><a href="lab.html">配对实验台</a></li><li><a href="rank.html">CP 排行榜</a></li></ul>
+        </div>
+        <div>
+          <h3>NOTICE</h3>
+          <ul><li>所有指数为娱乐化评分，非真实科学测量。</li><li>排行榜为编辑精选，非实时投票。</li><li>用户输入仅作本地文本展示。</li></ul>
+        </div>
+      </div>
+      <div class="site-footer__meta"><span data-hostname>cp.fs.kg</span><span>© 2026 CP LAB · <span data-year>2026</span></span></div>
+    </div>
+  </footer>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/engine.js"></script>
+  <script src="assets/js/common.js"></script>
+  <script src="assets/js/poster.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script>CP_COMMON.init(); CP_APP.init();</script>
+</body>
+</html>

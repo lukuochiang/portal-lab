@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NM 解读 | N × M</title>
+  <meta name="description" content="浏览 N × M 收集的 NM 中文谐音、英文缩写、网络用语与创意解释，支持搜索与分类筛选。">
+  <meta name="theme-color" content="#f7f7f5">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="N × M">
+  <meta property="og:title" content="NM 解读 | N × M">
+  <meta property="og:description" content="浏览 N × M 收集的 NM 中文谐音、英文缩写、网络用语与创意解释，支持搜索与分类筛选。">
+  <meta property="og:url" content="https://nm.fs.kg/interpretations/">
+  <meta property="og:image" content="https://nm.fs.kg/assets/images/og.svg">
+  <link rel="canonical" href="https://nm.fs.kg/interpretations/">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../favicon.ico" sizes="any">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script>window.NM_BASE = '../';</script>
+  <script>
+  (function () {
+    try {
+      var c = localStorage.getItem('nm.theme') || 'system';
+      if (['system','light','dark'].indexOf(c) < 0) c = 'system';
+      document.documentElement.setAttribute('data-theme-choice', c);
+      var t = c === 'system' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : c;
+      if (c === 'system') document.documentElement.removeAttribute('data-theme');
+      else document.documentElement.setAttribute('data-theme', t);
+      var m = document.querySelector('meta[name="theme-color"]');
+      if (m) m.setAttribute('content', t === 'dark' ? '#141414' : '#f7f7f5');
+    } catch (e) {}
+  })();
+  </script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../" aria-label="N × M 首页"><img class="brand-logo" src="../assets/images/logo.svg" alt="" width="32" height="32">N<span class="x">×</span>M</a>
+    <nav class="nav" aria-label="主导航"><a href="../" data-icon="home">首页</a><a href="../interpretations/" data-icon="interpretations">NM 解读</a><a href="../ideas/" data-icon="ideas">脑洞组合</a><a href="../lab/" data-icon="lab">灵感实验室</a><a href="../random/" data-icon="random">随机发现</a><a href="../about/" data-icon="about">关于</a></nav>
+    <button class="menu-btn" type="button" data-menu-toggle aria-label="展开菜单" aria-expanded="false" aria-controls="mobile-nav"><span></span><span></span></button>
+  </div>
+  <nav class="mobile-nav" id="mobile-nav" data-mobile-nav aria-label="移动端导航"><a href="../" data-icon="home">首页</a><a href="../interpretations/" data-icon="interpretations">NM 解读</a><a href="../ideas/" data-icon="ideas">脑洞组合</a><a href="../lab/" data-icon="lab">灵感实验室</a><a href="../random/" data-icon="random">随机发现</a><a href="../about/" data-icon="about">关于</a></nav>
+</header>
+<main>
+<section class="section-sm">
+  <div class="container">
+    <p class="eyebrow">NM Interpretations</p>
+    <h1 class="section-title">NM 解读</h1>
+    <p class="lead" style="margin-top:20px">牛马、尼玛、Never Mind、New Mind……同一个 NM，可以有无数种解释。搜索、筛选，或者随便看看。</p>
+  </div>
+</section>
+<section class="section" style="padding-top:0">
+  <div class="container">
+    <div class="toolbar">
+      <div class="search"><label class="sr-only" for="nm-search">搜索词条</label><input id="nm-search" type="search" placeholder="搜索名称、释义或标签…" data-search></div>
+      <label class="sr-only" for="nm-origin">按来源标记筛选</label>
+      <div class="nm-select" data-select-for="origin">
+        <button class="nm-select-btn" type="button" aria-haspopup="listbox" aria-expanded="false"><span data-select-label>全部标记</span><span class="nm-select-caret" aria-hidden="true"></span></button>
+        <div class="nm-select-menu" role="listbox">
+          <button class="nm-select-opt is-selected" type="button" role="option" aria-selected="true" data-value="all">全部标记</button>
+          <button class="nm-select-opt" type="button" role="option" aria-selected="false" data-value="common">常见用法</button>
+          <button class="nm-select-opt" type="button" role="option" aria-selected="false" data-value="rewrite">网络改写</button>
+          <button class="nm-select-opt" type="button" role="option" aria-selected="false" data-value="original">原创脑洞</button>
+        </div>
+        <select class="sr-only" data-origin-filter aria-label="按来源标记筛选">
+          <option value="all">全部标记</option><option value="common">常见用法</option><option value="rewrite">网络改写</option><option value="original">原创脑洞</option>
+        </select>
+      </div>
+      <div class="nm-select" data-select-for="fav">
+        <button class="nm-select-btn" type="button" aria-haspopup="listbox" aria-expanded="false"><span data-select-label>全部词条</span><span class="nm-select-caret" aria-hidden="true"></span></button>
+        <div class="nm-select-menu" role="listbox">
+          <button class="nm-select-opt is-selected" type="button" role="option" aria-selected="true" data-value="all">全部词条</button>
+          <button class="nm-select-opt" type="button" role="option" aria-selected="false" data-value="fav">我的收藏</button>
+        </div>
+        <select class="sr-only" data-fav-filter aria-label="收藏筛选">
+          <option value="all">全部词条</option><option value="fav">我的收藏</option>
+        </select>
+      </div>
+      <div class="filters" data-filters></div>
+      <span class="result-count" data-result-count></span>
+    </div>
+    <div class="grid grid-3" data-entry-grid></div>
+  </div>
+</section>
+
+<!-- 词条详情弹层（由 hash 驱动） -->
+<div class="entry-modal" data-entry-modal hidden>
+  <div class="entry-modal-backdrop" data-modal-close></div>
+  <div class="entry-modal-panel" role="dialog" aria-modal="true" aria-label="词条详情">
+    <button class="entry-modal-close" type="button" data-modal-close aria-label="关闭详情">×</button>
+    <div class="entry-modal-body" data-modal-body></div>
+  </div>
+</div>
+
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-main">
+      <div class="footer-brand">
+        <a class="brand" href="../"><img class="brand-logo" src="../assets/images/logo.svg" alt="" width="32" height="32">N<span class="x">×</span>M</a>
+        <p data-site-tagline>无限组合 · 无限脑洞 · 无限可能</p>
+        <p>N Times M · nm.fs.kg</p>
+      </div>
+      <div class="footer-col">
+        <h4>Navigate</h4>
+        <ul><li><a href="../">首页</a></li><li><a href="../interpretations/">NM 解读</a></li><li><a href="../ideas/">脑洞组合</a></li><li><a href="../lab/">灵感实验室</a></li><li><a href="../random/">随机发现</a></li><li><a href="../about/">关于</a></li></ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contribute</h4>
+        <p>不定义唯一答案。</p>
+        <p><a href="../about/#submit">提交一个脑洞 →</a></p>
+        <p class="text-muted en">lukc@v.cd</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> N × M · Kuochiang.Lu</span>
+      <span>无限组合 · 无限脑洞 · 无限可能</span>
+      <button class="theme-btn" type="button" data-theme-toggle aria-label="切换主题" title="切换主题"><img class="theme-icon theme-icon-system" src="../assets/images/icons/theme-system.svg" alt=""><img class="theme-icon theme-icon-light" src="../assets/images/icons/theme-light.svg" alt=""><img class="theme-icon theme-icon-dark" src="../assets/images/icons/theme-dark.svg" alt=""></button>
+    </div>
+  </div>
+</footer>
+<script src="../assets/js/data.js"></script>
+<script src="../assets/js/app.js"></script>
+</body>
+</html>

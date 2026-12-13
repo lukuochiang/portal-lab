@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>实验报告 — CP LAB</title>
+  <meta name="description" content="CP LAB 配对实验报告：专属 CP 名称、关系类型、默契指数与关系故事。">
+  <meta name="theme-color" content="#F7F4EA">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <script>
+    (function () {
+      try {
+        const c = localStorage.getItem('cp.theme') || 'system';
+        const t = (c === 'light' || c === 'dark') ? c : (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.dataset.themeChoice = c;
+        document.documentElement.dataset.theme = t;
+      } catch (e) { document.documentElement.dataset.theme = 'light'; }
+    })();
+  </script>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="result">
+  <header class="topbar">
+    <div class="wrap topbar__inner">
+      <a class="brand" href="index.html" aria-label="CP LAB 首页">
+        <span class="brand__mark">CP<em>▣</em></span><span class="brand__lab">关系研究所</span>
+      </a>
+      <div class="topbar__meta"><span class="signal-dot"></span> REPORT / VOL.01</div>
+      <nav class="site-nav" data-nav aria-label="主导航"><a href="index.html">首页</a><a href="lab.html">实验台</a><a href="play.html">玩法</a><a href="daily.html">每日签</a><a href="tacit.html">默契</a><a href="persona.html">人格</a><a href="lexicon.html">词典</a><a href="rank.html">榜单</a></nav>
+      <button class="theme-toggle" type="button" data-theme-cycle aria-label="切换主题" title="切换主题">
+        <svg class="theme-icon theme-icon--system" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1"></rect><path d="M8 20h8M12 16v4"></path></svg>
+        <svg class="theme-icon theme-icon--light" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"></path></svg>
+        <svg class="theme-icon theme-icon--dark" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"></path></svg>
+      </button>
+      <button class="menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-label="展开导航">≡</button>
+    </div>
+  </header>
+
+  <main class="wrap" style="padding-top:44px">
+    <div class="empty-state-box" id="result-empty" hidden>
+      <span class="mono" style="color:var(--orange);letter-spacing:.14em">NO SIGNAL</span>
+      <h2>没有收到配对信号</h2>
+      <p>这个报告链接缺少对象 A 或对象 B。回到实验台重新生成一次吧。</p>
+      <a class="btn btn--blue" href="lab.html">前往实验台 ↗</a>
+    </div>
+
+    <div class="result-grid" id="result-body" hidden>
+      <article class="report">
+        <div class="report__head"><span class="report__code" id="result-code">EXP-0000</span><span class="report__variant" id="result-variant">原始档案 / 01</span></div>
+        <h1 id="result-name">—</h1>
+        <p class="report__pair"><em id="result-a">A</em> × <em id="result-b">B</em> <span class="mono muted" style="font-size:11px">（<span id="result-ca">—</span> / <span id="result-cb">—</span>）</span></p>
+
+        <div class="report__tags"><span class="tag tag--blue" id="result-relation">—</span><span id="result-tags"></span></div>
+
+        <div class="metric">
+          <div class="metric__top">
+            <span class="metric__num"><span id="result-index">0</span>%</span>
+            <span class="metric__label">CP INDEX<br>娱乐化评分 / 非科学测量</span>
+          </div>
+          <div class="metric__bar"><i id="result-bar" style="width:0%"></i></div>
+        </div>
+
+        <div class="report__section"><h3>关系设定 / SETUP</h3><p id="result-setup"></p></div>
+        <div class="report__section"><h3>组合优势 / ADVANTAGE</h3><p id="result-advantage"></p></div>
+        <div class="report__section"><h3>可能冲突 / CONFLICT</h3><p id="result-conflict"></p></div>
+        <div class="report__section"><h3>实验故事 / FIELD NOTE</h3><p id="result-story"></p></div>
+        <p class="report__notice" id="result-note"></p>
+      </article>
+
+      <aside>
+        <div class="side-card side-card--blue">
+          <h2>把这份报告带走</h2>
+          <p>海报会按 1080 × 1440 生成，像一张关系研究收藏卡，而不是普通白色卡片。</p>
+          <div class="side-actions">
+            <button class="btn" type="button" id="result-poster">下载专属海报 ↓</button>
+            <button class="btn" type="button" id="result-copy">复制完整结果</button>
+            <button class="btn" type="button" id="result-share">分享报告 ↗</button>
+            <button class="btn btn--ghost" type="button" id="result-again">再随机配一对</button>
+          </div>
+        </div>
+        <div class="side-card">
+          <h2>平行宇宙</h2>
+          <p>同一对对象，换一种关系解读。共 4 个版本循环：原始档案 + 3 个平行宇宙。</p>
+          <button class="btn btn--orange" type="button" id="result-variant-btn">换个关系设定 ↻</button>
+        </div>
+        <div class="side-card">
+          <h2>继续实验</h2>
+          <p>同一个组合永远会得到同一份报告，方便复现与分享。想换一组对象，可以直接自定义。</p>
+          <div class="btn-row"><a class="btn btn--small" href="lab.html">自定义配对 →</a><a class="btn btn--small" href="rank.html">看看榜单 →</a></div>
+        </div>
+        <div class="side-card">
+          <h2>相关栏目</h2>
+          <div class="side-links"><a href="lexicon.html">CP 文化词典</a><a href="tacit.html">默契测试</a><a href="persona.html">人格测试</a></div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="site-footer__grid">
+        <div><div class="site-footer__brand">CP<em>.</em>FS.KG</div><p>万物皆可 CP。<br>Everything Has a Pair.</p></div>
+        <div><h3>NAVIGATION</h3><ul><li><a href="index.html">返回首页</a></li><li><a href="lab.html">配对实验台</a></li><li><a href="about.html">关于 CP LAB</a></li></ul></div>
+        <div><h3>NOTICE</h3><ul><li>所有指数为娱乐化评分，非真实科学测量。</li><li>排行榜为编辑精选，非实时投票。</li><li>用户输入仅作本地文本展示。</li></ul></div>
+      </div>
+      <div class="site-footer__meta"><span data-hostname>cp.fs.kg</span><span>© 2026 CP LAB · <span data-year>2026</span></span></div>
+    </div>
+  </footer>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/engine.js"></script>
+  <script src="assets/js/common.js"></script>
+  <script src="assets/js/poster.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script>CP_COMMON.init(); CP_APP.init();</script>
+</body>
+</html>
